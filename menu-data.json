@@ -6,7 +6,7 @@
     "currency": "COP",
     "deliveryNote": "El costo del domicilio se confirma según tu sector al recibir el pedido."
   },
-  "updatedAt": "2026-12-13T00:41:19.122Z",
+  "updatedAt": "2026-12-13T01:30:24.023Z",
   "isDemo": false,
   "promotions": [
     {
@@ -172,7 +172,7 @@
       "price": 35000,
       "categoryId": "db97434d-9e15-48fd-864b-27bf6ba345e7",
       "categoryName": "Arróz Premiun",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797123527345-wtsb4o537bo.png"
     },
     {
       "id": "b9eddbea-7340-4750-8158-2c00f6df0881",
@@ -181,7 +181,7 @@
       "price": 62000,
       "categoryId": "db97434d-9e15-48fd-864b-27bf6ba345e7",
       "categoryName": "Arróz Premiun",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797123533201-w6nh0d7iy8n.png"
     },
     {
       "id": "5c7100be-dd25-4390-93cc-ef3f098a93a6",
@@ -190,7 +190,7 @@
       "price": 95000,
       "categoryId": "db97434d-9e15-48fd-864b-27bf6ba345e7",
       "categoryName": "Arróz Premiun",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797123538259-fbh6bsb3s3.png"
     },
     {
       "id": "1e020e41-36bc-452f-891a-a47ae17254c9",
@@ -199,7 +199,7 @@
       "price": 20000,
       "categoryId": "db97434d-9e15-48fd-864b-27bf6ba345e7",
       "categoryName": "Arróz Premiun",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797123545490-2ycmdmj4fsn.png"
     },
     {
       "id": "8df79ba8-5f78-4240-b418-2849e67b720d",
@@ -208,7 +208,7 @@
       "price": 70000,
       "categoryId": "db97434d-9e15-48fd-864b-27bf6ba345e7",
       "categoryName": "Arróz Premiun",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797123551955-4ive4xit8zn.png"
     },
     {
       "id": "f8b22b82-dd44-49e6-a296-45f4a5a15a43",
@@ -217,7 +217,7 @@
       "price": 50000,
       "categoryId": "db97434d-9e15-48fd-864b-27bf6ba345e7",
       "categoryName": "Arróz Premiun",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797123626153-t85wrlki0rf.png"
     },
     {
       "id": "f8a43d4f-708c-416e-8216-3a607591da3a",
@@ -226,7 +226,7 @@
       "price": 30000,
       "categoryId": "c95ca960-965c-44bd-9e71-1dac2346e3a3",
       "categoryName": "Arróz Ranchero",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797123921634-x5rxs2g04md.png"
     },
     {
       "id": "74e6c309-9747-4be6-93ad-f1fe46aa6255",
@@ -235,7 +235,7 @@
       "price": 9000,
       "categoryId": "c95ca960-965c-44bd-9e71-1dac2346e3a3",
       "categoryName": "Arróz Ranchero",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797123928472-xfavghztj9.png"
     },
     {
       "id": "7e4d7b56-ecae-49a7-9a63-5d1ffc855f2e",
@@ -244,7 +244,7 @@
       "price": 60000,
       "categoryId": "c95ca960-965c-44bd-9e71-1dac2346e3a3",
       "categoryName": "Arróz Ranchero",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797123935608-jlps9xcf14.png"
     },
     {
       "id": "f49cb9b3-d802-4c6b-ba79-b4e99e9dfb5f",
@@ -253,7 +253,7 @@
       "price": 86000,
       "categoryId": "c95ca960-965c-44bd-9e71-1dac2346e3a3",
       "categoryName": "Arróz Ranchero",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797123942537-16yhvo52cen.png"
     },
     {
       "id": "1323a19e-d3b7-411f-a51c-d90b3d6e310f",
@@ -262,7 +262,7 @@
       "price": 18000,
       "categoryId": "c95ca960-965c-44bd-9e71-1dac2346e3a3",
       "categoryName": "Arróz Ranchero",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797123950048-01bv8v3yk10v.png"
     },
     {
       "id": "a4dec418-b9b2-44a2-b3ec-0ce11596a703",
@@ -271,7 +271,7 @@
       "price": 66000,
       "categoryId": "c95ca960-965c-44bd-9e71-1dac2346e3a3",
       "categoryName": "Arróz Ranchero",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797123956599-lpetq56rkad.png"
     },
     {
       "id": "1aa6c176-0a13-4558-917f-e2780efbb3ed",
@@ -280,7 +280,7 @@
       "price": 45000,
       "categoryId": "c95ca960-965c-44bd-9e71-1dac2346e3a3",
       "categoryName": "Arróz Ranchero",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797123961819-gc2nznvnasa.png"
     },
     {
       "id": "0569a844-ccb0-4801-8516-773a1bc5e830",
@@ -289,7 +289,7 @@
       "price": 32000,
       "categoryId": "3d67c3a8-b72c-476e-8ac3-75fdf93abc12",
       "categoryName": "Arróz Tradicional",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797124561216-h0gop1sf1km.png"
     },
     {
       "id": "8eecd10e-3334-4dba-88e7-1829b865c667",
@@ -298,7 +298,7 @@
       "price": 63000,
       "categoryId": "3d67c3a8-b72c-476e-8ac3-75fdf93abc12",
       "categoryName": "Arróz Tradicional",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797124568666-u0bni01m59.png"
     },
     {
       "id": "0fbd2839-7de0-4ee9-b1dd-edcda7380e69",
@@ -307,7 +307,7 @@
       "price": 18000,
       "categoryId": "3d67c3a8-b72c-476e-8ac3-75fdf93abc12",
       "categoryName": "Arróz Tradicional",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797124575414-4nivzh1jk5k.png"
     },
     {
       "id": "d55bfa7d-9c89-47a0-a410-7fa2fa010ac4",
@@ -316,7 +316,7 @@
       "price": 70000,
       "categoryId": "3d67c3a8-b72c-476e-8ac3-75fdf93abc12",
       "categoryName": "Arróz Tradicional",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797124588863-2kkswxqh43i.png"
     },
     {
       "id": "8017dc0d-6b47-4c4b-a6fb-6fc6a5f16a4b",
@@ -325,7 +325,7 @@
       "price": 45000,
       "categoryId": "3d67c3a8-b72c-476e-8ac3-75fdf93abc12",
       "categoryName": "Arróz Tradicional",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797124593850-xc0w5kkaho.png"
     },
     {
       "id": "19b75d75-96d2-4bea-90d9-d0653d5180e3",
@@ -334,7 +334,7 @@
       "price": 5000,
       "categoryId": "a1fd954e-a1d8-453b-8c9a-14d07ce23828",
       "categoryName": "Cervezas",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797124039964-dkpr0ntzhf9.jpg"
     },
     {
       "id": "afd6acd5-4bad-4303-9a5e-6eef13220b0b",
@@ -343,7 +343,7 @@
       "price": 4000,
       "categoryId": "a1fd954e-a1d8-453b-8c9a-14d07ce23828",
       "categoryName": "Cervezas",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797124032360-64k9ra9n7gr.jpg"
     },
     {
       "id": "9085f6ed-dc7f-4be3-b62f-03cd170094d6",
