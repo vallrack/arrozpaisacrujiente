@@ -87,6 +87,7 @@
           </div>
 
           <div class="hero-spotlight-card" id="hero-spotlight-card">
+            <div class="spotlight-progress-track"><div id="spotlight-progress-bar" class="spotlight-progress-bar"></div></div>
             <div class="spotlight-info">
               <small id="hero-spotlight-cat">Atención Directa</small>
               <strong id="hero-spotlight-title">Arroz Paisa Crujiente</strong>
@@ -147,6 +148,30 @@
       <!-- Filtros de categoría -->
       <div id="category-tabs" class="category-tabs" role="tablist" aria-label="Categorías del menú"></div>
 
+      <!-- Barra de resumen, ordenamiento y tamaño de página -->
+      <div class="catalog-toolbar">
+        <div id="catalog-count" class="catalog-count">Cargando platos...</div>
+        <div class="catalog-tools">
+          <label class="tool-select-wrap">
+            <i class="fas fa-sort-amount-down"></i>
+            <select id="sort-select" aria-label="Ordenar productos">
+              <option value="featured">Destacados (con foto)</option>
+              <option value="name_asc">Nombre (A → Z)</option>
+              <option value="price_asc">Menor precio primero</option>
+              <option value="price_desc">Mayor precio primero</option>
+            </select>
+          </label>
+          <label class="tool-select-wrap">
+            <i class="fas fa-th-large"></i>
+            <select id="per-page-select" aria-label="Platos por página">
+              <option value="8" selected>8 por página</option>
+              <option value="12">12 por página</option>
+              <option value="16">16 por página</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
       <!-- Grid de productos -->
       <div id="products-grid" class="products-grid">
         <div class="loading-box">
@@ -154,8 +179,16 @@
           <p>Cargando carta deliciosa...</p>
         </div>
       </div>
+
+      <!-- Paginación -->
+      <nav id="pagination-bar" class="pagination-bar hidden" aria-label="Paginación de platos"></nav>
     </div>
   </main>
+
+  <!-- Botón subir arriba -->
+  <button type="button" id="scroll-top-btn" class="scroll-top-btn hidden" title="Volver al inicio" aria-label="Volver arriba">
+    <i class="fas fa-arrow-up"></i>
+  </button>
 
   <!-- Banner inferior de pedido rápido -->
   <section class="cta-banner">
