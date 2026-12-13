@@ -6,7 +6,7 @@
     "currency": "COP",
     "deliveryNote": "El costo del domicilio se confirma según tu sector al recibir el pedido."
   },
-  "updatedAt": "2026-12-12T23:58:54.377Z",
+  "updatedAt": "2026-12-13T00:41:19.122Z",
   "isDemo": false,
   "promotions": [
     {
@@ -82,7 +82,7 @@
       "price": 30000,
       "categoryId": "47038e25-9c1d-46dc-82f0-e18319fa4693",
       "categoryName": "Arróz Paisa",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797121712746-diyzymu4uz.png"
     },
     {
       "id": "d2edb150-b869-4f93-ac3f-d6d540183321",
@@ -91,7 +91,7 @@
       "price": 9000,
       "categoryId": "47038e25-9c1d-46dc-82f0-e18319fa4693",
       "categoryName": "Arróz Paisa",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797121724549-zjv9ni7proa.png"
     },
     {
       "id": "4f35a595-4b48-42e3-96f9-2367c18676d1",
@@ -100,7 +100,7 @@
       "price": 50000,
       "categoryId": "47038e25-9c1d-46dc-82f0-e18319fa4693",
       "categoryName": "Arróz Paisa",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797121732431-vjwwdgo4xjn.png"
     },
     {
       "id": "9f4d01f1-9904-4b79-811e-1e7d06a98cf3",
@@ -109,7 +109,7 @@
       "price": 85000,
       "categoryId": "47038e25-9c1d-46dc-82f0-e18319fa4693",
       "categoryName": "Arróz Paisa",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797121741520-yn00yk0w51a.png"
     },
     {
       "id": "23d5b441-97aa-43b1-bb86-5491b9fefc7f",
@@ -118,7 +118,7 @@
       "price": 17000,
       "categoryId": "47038e25-9c1d-46dc-82f0-e18319fa4693",
       "categoryName": "Arróz Paisa",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797121749904-670v1njzvty.png"
     },
     {
       "id": "426e3aaa-b452-4067-b843-9b474481f195",
@@ -127,7 +127,7 @@
       "price": 65000,
       "categoryId": "47038e25-9c1d-46dc-82f0-e18319fa4693",
       "categoryName": "Arróz Paisa",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797121760728-4n5gq6243x3.png"
     },
     {
       "id": "cd3957ff-4c0a-4115-9373-69ba634cd483",
@@ -136,7 +136,7 @@
       "price": 40000,
       "categoryId": "47038e25-9c1d-46dc-82f0-e18319fa4693",
       "categoryName": "Arróz Paisa",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797121769006-f2pjknob6qg.png"
     },
     {
       "id": "42365bbd-e86d-4c46-a6da-c45bf7b57196",
@@ -145,7 +145,7 @@
       "price": 40000,
       "categoryId": "0450c327-2ef5-4cff-b36d-a4694c0c5aca",
       "categoryName": "Platos Fuertes",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797121784748-km5flbovvf8.png"
     },
     {
       "id": "3b441118-cb6a-401e-b50e-fd00d4273e47",
@@ -154,7 +154,7 @@
       "price": 85000,
       "categoryId": "0450c327-2ef5-4cff-b36d-a4694c0c5aca",
       "categoryName": "Platos Fuertes",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797121792267-qhnznlw4nt.png"
     },
     {
       "id": "07eea501-f347-4924-97cb-8463a151999f",
