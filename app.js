@@ -34,6 +34,7 @@
   let sortBy = 'featured';
   let itemsPerPage = 8;
   let currentPage = 1;
+  let viewMode = 'grid'; // 'grid' | 'list'
   let cart = loadSavedCart();
   let spotlightProducts = [];
   let spotlightIdx = 0;
@@ -49,24 +50,32 @@
   const scrollTopBtnEl = document.getElementById('scroll-top-btn');
   const brandNameEl = document.getElementById('brand-name');
   const heroTaglineEl = document.getElementById('hero-tagline');
+  const statProductsCountEl = document.getElementById('stat-products-count');
   const heroSpotlightImgEl = document.getElementById('hero-spotlight-img');
   const heroSpotlightTagEl = document.getElementById('hero-spotlight-tag');
   const heroSpotlightCatEl = document.getElementById('hero-spotlight-cat');
   const heroSpotlightTitleEl = document.getElementById('hero-spotlight-title');
   const heroSpotlightPriceEl = document.getElementById('hero-spotlight-price');
   const heroSpotlightAddEl = document.getElementById('hero-spotlight-add');
+  const heroNextSlideEl = document.getElementById('hero-next-slide');
   const spotlightProgressBarEl = document.getElementById('spotlight-progress-bar');
+
+  const featuredSectionEl = document.getElementById('destacados');
+  const featuredRailEl = document.getElementById('featured-rail');
 
   const footerDeliveryNoteEl = document.getElementById('footer-delivery-note');
   const footerYearEl = document.getElementById('footer-year');
   const heroVisitPillEl = document.getElementById('hero-visit-pill');
   const heroVisitCountEl = document.getElementById('hero-visit-count');
   const footerVisitCountEl = document.getElementById('footer-visit-count');
+
   const categoryTabsEl = document.getElementById('category-tabs');
   const catalogSectionEl = document.getElementById('carta');
   const catalogCountEl = document.getElementById('catalog-count');
   const sortSelectEl = document.getElementById('sort-select');
   const perPageSelectEl = document.getElementById('per-page-select');
+  const viewGridBtnEl = document.getElementById('view-grid-btn');
+  const viewListBtnEl = document.getElementById('view-list-btn');
   const productsGridEl = document.getElementById('products-grid');
   const paginationBarEl = document.getElementById('pagination-bar');
   const searchInputEl = document.getElementById('search-input');
@@ -240,44 +249,92 @@
     spotlightProgressBarEl.classList.add('animating');
   }
 
+  function applySpotlight(prod) {
+    if (!prod) return;
+    if (heroSpotlightImgEl) {
+      heroSpotlightImgEl.style.opacity = '0.35';
+      heroSpotlightImgEl.style.transform = 'scale(0.96)';
+      setTimeout(() => {
+        heroSpotlightImgEl.src = prod.imageUrl;
+        heroSpotlightImgEl.alt = prod.name;
+        heroSpotlightImgEl.style.opacity = '1';
+        heroSpotlightImgEl.style.transform = 'scale(1)';
+      }, 170);
+    }
+    if (heroSpotlightTagEl) heroSpotlightTagEl.textContent = `Favorito ${spotlightIdx + 1}/${spotlightProducts.length}`;
+    if (heroSpotlightCatEl) heroSpotlightCatEl.textContent = prod.categoryName || 'Carta';
+    if (heroSpotlightTitleEl) heroSpotlightTitleEl.textContent = prod.name;
+    if (heroSpotlightPriceEl) heroSpotlightPriceEl.textContent = formatCOP(prod.price);
+    if (heroSpotlightAddEl) {
+      heroSpotlightAddEl.classList.remove('hidden');
+      heroSpotlightAddEl.onclick = () => addToCart(prod, 1, heroSpotlightAddEl);
+    }
+    restartSpotlightBar();
+  }
+
   function startHeroSpotlight() {
     clearInterval(spotlightTimer);
     spotlightProducts = (menuData.products || []).filter(p => p.imageUrl && p.imageUrl.trim() !== '');
     if (spotlightProducts.length === 0) {
       if (heroSpotlightAddEl) heroSpotlightAddEl.classList.add('hidden');
+      if (heroNextSlideEl) heroNextSlideEl.classList.add('hidden');
       return;
     }
 
-    const applySpotlight = (prod) => {
-      if (!prod) return;
-      if (heroSpotlightImgEl) {
-        heroSpotlightImgEl.style.opacity = '0.35';
-        heroSpotlightImgEl.style.transform = 'scale(0.97)';
-        setTimeout(() => {
-          heroSpotlightImgEl.src = prod.imageUrl;
-          heroSpotlightImgEl.alt = prod.name;
-          heroSpotlightImgEl.style.opacity = '1';
-          heroSpotlightImgEl.style.transform = 'scale(1)';
-        }, 170);
-      }
-      if (heroSpotlightTagEl) heroSpotlightTagEl.textContent = 'Recomendado';
-      if (heroSpotlightCatEl) heroSpotlightCatEl.textContent = prod.categoryName || 'Carta';
-      if (heroSpotlightTitleEl) heroSpotlightTitleEl.textContent = prod.name;
-      if (heroSpotlightPriceEl) heroSpotlightPriceEl.textContent = formatCOP(prod.price);
-      if (heroSpotlightAddEl) {
-        heroSpotlightAddEl.classList.remove('hidden');
-        heroSpotlightAddEl.onclick = () => addToCart(prod, 1, heroSpotlightAddEl);
-      }
-      restartSpotlightBar();
-    };
+    if (heroNextSlideEl) heroNextSlideEl.classList.toggle('hidden', spotlightProducts.length <= 1);
+    applySpotlight(spotlightProducts[spotlightIdx % spotlightProducts.length]);
 
-    applySpotlight(spotlightProducts[0]);
     if (spotlightProducts.length > 1) {
       spotlightTimer = setInterval(() => {
         spotlightIdx = (spotlightIdx + 1) % spotlightProducts.length;
         applySpotlight(spotlightProducts[spotlightIdx]);
       }, 4200);
     }
+  }
+
+  function renderFeaturedBand() {
+    if (!featuredSectionEl || !featuredRailEl) return;
+    const withPhoto = (menuData.products || []).filter(p => p.imageUrl && p.imageUrl.trim() !== '');
+    if (withPhoto.length === 0) {
+      featuredSectionEl.classList.add('hidden');
+      return;
+    }
+
+    featuredSectionEl.classList.remove('hidden');
+    featuredRailEl.innerHTML = withPhoto.slice(0, 12).map(prod => `
+      <article class="featured-card" data-feat-view="${escapeHtml(prod.id)}">
+        <div class="featured-card-img">
+          <img src="${escapeHtml(prod.imageUrl)}" alt="${escapeHtml(prod.name)}" loading="lazy" />
+          <span class="featured-card-badge">${escapeHtml(prod.categoryName || 'Especial')}</span>
+        </div>
+        <div class="featured-card-body">
+          <h4>${escapeHtml(prod.name)}</h4>
+          <div class="featured-card-foot">
+            <span>${formatCOP(prod.price)}</span>
+            <button type="button" class="featured-add-btn" data-feat-add="${escapeHtml(prod.id)}">
+              <i class="fas fa-plus"></i> Agregar
+            </button>
+          </div>
+        </div>
+      </article>
+    `).join('');
+
+    featuredRailEl.querySelectorAll('[data-feat-add]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = btn.getAttribute('data-feat-add');
+        const prod = menuData.products.find(p => p.id === id);
+        if (prod) addToCart(prod, 1, btn);
+      });
+    });
+
+    featuredRailEl.querySelectorAll('[data-feat-view]').forEach(card => {
+      card.addEventListener('click', () => {
+        const id = card.getAttribute('data-feat-view');
+        const prod = menuData.products.find(p => p.id === id);
+        if (prod) openProductModal(prod);
+      });
+    });
   }
 
   function renderPromotions() {
@@ -492,6 +549,27 @@
     });
   }
 
+  function attachCard3DTilt() {
+    if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+    productsGridEl.querySelectorAll('.product-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const px = (x / rect.width) * 100;
+        const py = (y / rect.height) * 100;
+        const rotY = ((x / rect.width) - 0.5) * 6;
+        const rotX = ((y / rect.height) - 0.5) * -6;
+        card.style.setProperty('--mx', `${px}%`);
+        card.style.setProperty('--my', `${py}%`);
+        card.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-5px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
   function renderProducts(animateCards = true) {
     const allFiltered = getFilteredAndSortedProducts();
     const totalItems = allFiltered.length;
@@ -510,6 +588,8 @@
         catalogCountEl.innerHTML = `Mostrando <strong>${from}–${to}</strong> de <strong>${totalItems}</strong> platos · Página <strong>${currentPage}</strong> de ${totalPages}`;
       }
     }
+
+    productsGridEl.classList.toggle('list-view', viewMode === 'list');
 
     if (animateCards) {
       productsGridEl.classList.remove('page-anim');
@@ -561,14 +641,12 @@
           <div class="product-img-wrap" data-quickview="${escapeHtml(prod.id)}">
             ${imgHtml}
             <span class="product-cat-badge">${escapeHtml(prod.categoryName || 'Carta')}</span>
+            <span class="product-price-pill">${formatCOP(prod.price)}</span>
             <span class="product-zoom-hint"><i class="fas fa-expand-alt"></i></span>
           </div>
           <div class="product-body">
             <h3 class="product-title" data-quickview="${escapeHtml(prod.id)}">${escapeHtml(prod.name)}</h3>
             <p class="product-desc">${escapeHtml(prod.description || 'Preparado al momento con ingredientes frescos.')}</p>
-            <div class="product-price-row">
-              <span class="product-price">${formatCOP(prod.price)}</span>
-            </div>
             <div class="product-actions">
               ${actionHtml}
               <a href="${buildWaLink(quickMsg)}" target="_blank" rel="noopener" class="btn-direct-wa" title="Pedir directo por WhatsApp">
@@ -601,6 +679,7 @@
       });
     });
 
+    attachCard3DTilt();
     renderPagination(totalItems, totalPages);
   }
 
@@ -736,11 +815,8 @@
     cartItemsListEl.querySelectorAll('[data-note-toggle]').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = btn.getAttribute('data-note-toggle');
-        if (openNoteIds.has(id)) {
-          openNoteIds.delete(id);
-        } else {
-          openNoteIds.add(id);
-        }
+        if (openNoteIds.has(id)) openNoteIds.delete(id);
+        else openNoteIds.add(id);
         renderCart();
       });
     });
@@ -883,7 +959,14 @@
     });
   }
 
-  // Event listeners
+  if (heroNextSlideEl) {
+    heroNextSlideEl.addEventListener('click', () => {
+      if (spotlightProducts.length <= 1) return;
+      spotlightIdx = (spotlightIdx + 1) % spotlightProducts.length;
+      startHeroSpotlight();
+    });
+  }
+
   if (searchInputEl) {
     searchInputEl.addEventListener('input', (e) => {
       searchTerm = e.target.value || '';
@@ -904,6 +987,21 @@
     perPageSelectEl.addEventListener('change', (e) => {
       itemsPerPage = Math.max(4, parseInt(e.target.value || '8', 10));
       currentPage = 1;
+      renderProducts(true);
+    });
+  }
+
+  if (viewGridBtnEl && viewListBtnEl) {
+    viewGridBtnEl.addEventListener('click', () => {
+      viewMode = 'grid';
+      viewGridBtnEl.classList.add('active');
+      viewListBtnEl.classList.remove('active');
+      renderProducts(true);
+    });
+    viewListBtnEl.addEventListener('click', () => {
+      viewMode = 'list';
+      viewListBtnEl.classList.add('active');
+      viewGridBtnEl.classList.remove('active');
       renderProducts(true);
     });
   }
@@ -1050,7 +1148,6 @@
       }
     } catch (_) {}
 
-    // Respaldo si el usuario está sin conexión o la API no responde
     try {
       const prev = parseInt(localStorage.getItem(LOCAL_KEY) || '0', 10) || 0;
       const next = alreadyCounted ? Math.max(1, prev) : prev + 1;
@@ -1084,8 +1181,13 @@
       if (footerDeliveryNoteEl && menuData.restaurant.deliveryNote) footerDeliveryNoteEl.textContent = menuData.restaurant.deliveryNote;
     }
 
+    if (statProductsCountEl && Array.isArray(menuData.products)) {
+      statProductsCountEl.textContent = `+${menuData.products.length}`;
+    }
+
     updateStaticWaLinks();
     startHeroSpotlight();
+    renderFeaturedBand();
     renderPromotions();
     renderCategoryTabs();
     renderProducts(true);
