@@ -59,6 +59,9 @@
 
   const footerDeliveryNoteEl = document.getElementById('footer-delivery-note');
   const footerYearEl = document.getElementById('footer-year');
+  const heroVisitPillEl = document.getElementById('hero-visit-pill');
+  const heroVisitCountEl = document.getElementById('hero-visit-count');
+  const footerVisitCountEl = document.getElementById('footer-visit-count');
   const categoryTabsEl = document.getElementById('category-tabs');
   const catalogSectionEl = document.getElementById('carta');
   const catalogCountEl = document.getElementById('catalog-count');
@@ -997,10 +1000,71 @@
     });
   }
 
+  function animateVisitCount(target) {
+    const formatted = (n) => new Intl.NumberFormat('es-CO').format(n);
+    if (heroVisitPillEl) heroVisitPillEl.classList.remove('hidden');
+
+    const start = Math.max(0, target - 25);
+    const duration = 650;
+    const startTime = performance.now();
+
+    function step(now) {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(start + (target - start) * eased);
+      if (heroVisitCountEl) heroVisitCountEl.textContent = formatted(current);
+      if (footerVisitCountEl) footerVisitCountEl.textContent = formatted(current);
+      if (progress < 1) requestAnimationFrame(step);
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  async function trackVisitCounter() {
+    const SESSION_KEY = 'apc_visit_counted';
+    const LOCAL_KEY = 'apc_visit_fallback';
+    const NS = 'arrozpaisacrujiente';
+    const KEY = 'visitas';
+
+    let alreadyCounted = false;
+    try {
+      alreadyCounted = sessionStorage.getItem(SESSION_KEY) === '1';
+    } catch {}
+
+    const endpoint = alreadyCounted
+      ? `https://abacus.jasoncameron.dev/get/${NS}/${KEY}`
+      : `https://abacus.jasoncameron.dev/hit/${NS}/${KEY}`;
+
+    try {
+      const res = await fetch(endpoint, { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        if (typeof data?.value === 'number') {
+          try {
+            sessionStorage.setItem(SESSION_KEY, '1');
+            localStorage.setItem(LOCAL_KEY, String(data.value));
+          } catch {}
+          animateVisitCount(data.value);
+          return;
+        }
+      }
+    } catch (_) {}
+
+    // Respaldo si el usuario está sin conexión o la API no responde
+    try {
+      const prev = parseInt(localStorage.getItem(LOCAL_KEY) || '0', 10) || 0;
+      const next = alreadyCounted ? Math.max(1, prev) : prev + 1;
+      localStorage.setItem(LOCAL_KEY, String(next));
+      sessionStorage.setItem(SESSION_KEY, '1');
+      animateVisitCount(next);
+    } catch {}
+  }
+
   async function init() {
     if (footerYearEl) footerYearEl.textContent = String(new Date().getFullYear());
     restoreCustomerFields();
     updateAddressVisibility();
+    trackVisitCounter();
 
     try {
       const res = await fetch(`./menu-data.json?t=${Date.now()}`, { cache: 'no-store' });
