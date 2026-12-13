@@ -40,6 +40,8 @@
   let spotlightTimer = null;
   let modalProduct = null;
   let modalQty = 1;
+  let gpsCoords = null;
+  const openNoteIds = new Set();
 
   // DOM refs
   const scrollProgressEl = document.getElementById('scroll-progress');
@@ -95,6 +97,8 @@
 
   const cartEmptyEl = document.getElementById('cart-empty');
   const cartItemsListEl = document.getElementById('cart-items-list');
+  const cartUpsellEl = document.getElementById('cart-upsell');
+  const cartUpsellListEl = document.getElementById('cart-upsell-list');
   const checkoutFormEl = document.getElementById('checkout-form');
   const drawerFooterEl = document.getElementById('drawer-footer');
   const drawerSubtotalEl = document.getElementById('drawer-subtotal');
@@ -102,6 +106,9 @@
   const sendWaBtnEl = document.getElementById('send-wa-btn');
   const clearCartBtnEl = document.getElementById('clear-cart-btn');
   const addressFieldEl = document.getElementById('address-field');
+  const gpsBtnEl = document.getElementById('gps-btn');
+  const gpsBadgeEl = document.getElementById('gps-badge');
+  const gpsClearBtnEl = document.getElementById('gps-clear-btn');
   const custNameEl = document.getElementById('cust-name');
   const custAddressEl = document.getElementById('cust-address');
   const custNotesEl = document.getElementById('cust-notes');
@@ -386,7 +393,7 @@
     if (!modalProduct) return;
     modalQtyValEl.textContent = String(modalQty);
     modalProdPriceEl.textContent = formatCOP((Number(modalProduct.price) || 0) * modalQty);
-    const singleMsg = `Hola, quiero pedir ${modalQty}x ${modalProduct.name} (${formatCOP((Number(modalProduct.price) || 0) * modalQty)}).`;
+    const singleMsg = `Hola, quiero pedir ${modalQty}x ${modalProduct.name} (${formatCOP((Number(modalProduct.price) || 0) * modalQty)}) desde la web.`;
     modalWaBtnEl.href = buildWaLink(singleMsg);
   }
 
@@ -524,7 +531,7 @@
       const qty = getCartQty(prod.id);
       const emoji = getCategoryEmoji(prod.categoryName);
       const hasPhoto = Boolean(prod.imageUrl && prod.imageUrl.trim());
-      const quickMsg = `Hola, quiero pedir 1x ${prod.name} (${formatCOP(prod.price)}).`;
+      const quickMsg = `Hola, quiero pedir 1x ${prod.name} (${formatCOP(prod.price)}) desde la web.`;
       const delayMs = animateCards ? Math.min(idx, 12) * 50 : 0;
       const cardAnimStyle = animateCards ? `animation-delay:${delayMs}ms` : 'opacity:1;animation:none';
 
@@ -594,6 +601,58 @@
     renderPagination(totalItems, totalPages);
   }
 
+  function isDrinkCategory(catName) {
+    const c = (catName || '').toLowerCase();
+    return c.includes('gaseosa') || c.includes('bebida') || c.includes('cerveza') || c.includes('jugo');
+  }
+
+  function renderCartUpsell() {
+    if (!cartUpsellEl || !cartUpsellListEl) return;
+    if (cart.length === 0) {
+      cartUpsellEl.classList.add('hidden');
+      return;
+    }
+
+    const cartIds = new Set(cart.map(i => i.id));
+    const hasDrinkInCart = cart.some(i => {
+      const p = (menuData.products || []).find(mp => mp.id === i.id);
+      return p ? isDrinkCategory(p.categoryName) : false;
+    });
+
+    if (hasDrinkInCart) {
+      cartUpsellEl.classList.add('hidden');
+      return;
+    }
+
+    const drinkSuggestions = (menuData.products || [])
+      .filter(p => isDrinkCategory(p.categoryName) && !cartIds.has(p.id))
+      .slice(0, 6);
+
+    if (drinkSuggestions.length === 0) {
+      cartUpsellEl.classList.add('hidden');
+      return;
+    }
+
+    cartUpsellEl.classList.remove('hidden');
+    cartUpsellListEl.innerHTML = drinkSuggestions.map(d => `
+      <div class="upsell-card">
+        <strong>${getCategoryEmoji(d.categoryName)} ${escapeHtml(d.name)}</strong>
+        <div class="upsell-card-bottom">
+          <span>${formatCOP(d.price)}</span>
+          <button type="button" class="upsell-add-btn" data-upsell-id="${escapeHtml(d.id)}">+ Agregar</button>
+        </div>
+      </div>
+    `).join('');
+
+    cartUpsellListEl.querySelectorAll('[data-upsell-id]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-upsell-id');
+        const prod = menuData.products.find(p => p.id === id);
+        if (prod) addToCart(prod, 1, btn);
+      });
+    });
+  }
+
   function renderCart() {
     const totalQty = cart.reduce((acc, item) => acc + item.quantity, 0);
     const subtotal = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
@@ -617,22 +676,43 @@
       drawerFooterEl.classList.add('hidden');
     }
 
-    cartItemsListEl.innerHTML = cart.map(item => `
-      <div class="cart-item">
-        <div class="cart-item-info">
-          <strong>${escapeHtml(item.name)}</strong>
-          <span>${formatCOP(item.price * item.quantity)} (${formatCOP(item.price)} c/u)</span>
+    cartItemsListEl.innerHTML = cart.map(item => {
+      const hasNote = Boolean(item.note && item.note.trim());
+      const showNoteInput = hasNote || openNoteIds.has(item.id);
+      return `
+        <div class="cart-item">
+          <div class="cart-item-top">
+            <div class="cart-item-info">
+              <strong>${escapeHtml(item.name)}</strong>
+              <span>${formatCOP(item.price * item.quantity)} (${formatCOP(item.price)} c/u)</span>
+            </div>
+            <div class="cart-item-controls">
+              <button type="button" class="mini-btn" data-cart-act="dec" data-id="${escapeHtml(item.id)}">−</button>
+              <span style="min-width:20px;text-align:center;font-weight:800;">${item.quantity}</span>
+              <button type="button" class="mini-btn" data-cart-act="inc" data-id="${escapeHtml(item.id)}">+</button>
+              <button type="button" class="mini-btn remove" data-cart-act="rem" data-id="${escapeHtml(item.id)}" title="Quitar">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </div>
+          <div class="cart-item-note-row">
+            <button type="button" class="cart-item-note-toggle" data-note-toggle="${escapeHtml(item.id)}">
+              <i class="fas fa-pen"></i> ${showNoteInput ? 'Ocultar nota del plato' : 'Agregar nota (ej: sin cebolla)'}
+            </button>
+            ${showNoteInput ? `
+              <input
+                type="text"
+                class="cart-item-note-input"
+                data-note-input="${escapeHtml(item.id)}"
+                value="${escapeHtml(item.note || '')}"
+                placeholder="Ej: Sin maduro, poca salsa..."
+                maxlength="90"
+              />
+            ` : ''}
+          </div>
         </div>
-        <div class="cart-item-controls">
-          <button type="button" class="mini-btn" data-cart-act="dec" data-id="${escapeHtml(item.id)}">−</button>
-          <span style="min-width:20px;text-align:center;font-weight:800;">${item.quantity}</span>
-          <button type="button" class="mini-btn" data-cart-act="inc" data-id="${escapeHtml(item.id)}">+</button>
-          <button type="button" class="mini-btn remove" data-cart-act="rem" data-id="${escapeHtml(item.id)}" title="Quitar">
-            <i class="fas fa-trash"></i>
-          </button>
-        </div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
 
     cartItemsListEl.querySelectorAll('[data-cart-act]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -642,12 +722,38 @@
         if (act === 'dec') updateCartQty(id, -1);
         if (act === 'rem') {
           cart = cart.filter(i => i.id !== id);
+          openNoteIds.delete(id);
           saveCart();
           renderProducts(false);
           renderCart();
         }
       });
     });
+
+    cartItemsListEl.querySelectorAll('[data-note-toggle]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-note-toggle');
+        if (openNoteIds.has(id)) {
+          openNoteIds.delete(id);
+        } else {
+          openNoteIds.add(id);
+        }
+        renderCart();
+      });
+    });
+
+    cartItemsListEl.querySelectorAll('[data-note-input]').forEach(input => {
+      input.addEventListener('input', () => {
+        const id = input.getAttribute('data-note-input');
+        const item = cart.find(i => i.id === id);
+        if (item) {
+          item.note = input.value;
+          saveCart();
+        }
+      });
+    });
+
+    renderCartUpsell();
   }
 
   function openCart() {
@@ -710,8 +816,8 @@
       return;
     }
 
-    if (modality === 'Domicilio' && !address) {
-      showFormError('Por favor escribe la dirección y barrio para el domicilio.');
+    if (modality === 'Domicilio' && !address && !gpsCoords) {
+      showFormError('Por favor escribe la dirección y barrio (o adjunta tu GPS) para el domicilio.');
       custAddressEl.focus();
       return;
     }
@@ -720,15 +826,22 @@
 
     const subtotal = cart.reduce((acc, i) => acc + i.price * i.quantity, 0);
     const itemsLines = cart
-      .map(i => `• ${i.quantity}x ${i.name} — ${formatCOP(i.price * i.quantity)}`)
+      .map(i => {
+        const noteStr = i.note && i.note.trim() ? ` (Nota: ${i.note.trim()})` : '';
+        return `• ${i.quantity}x ${i.name} — ${formatCOP(i.price * i.quantity)}${noteStr}`;
+      })
       .join('\n');
+
+    const addressLabel = address || (gpsCoords ? 'Ver ubicación GPS adjunta' : '');
+    const mapsUrl = gpsCoords ? `https://maps.google.com/?q=${gpsCoords.lat},${gpsCoords.lng}` : '';
 
     const lines = [
       '🛒 *PEDIDO WEB - ARROZ PAISA CRUJIENTE*',
       '',
       `👤 *Cliente:* ${name}`,
       `📍 *Modalidad:* ${modality}`,
-      ...(modality === 'Domicilio' ? [`🏠 *Dirección:* ${address}`] : []),
+      ...(modality === 'Domicilio' ? [`🏠 *Dirección:* ${addressLabel}`] : []),
+      ...(modality === 'Domicilio' && mapsUrl ? [`🗺️ *Ubicación GPS:* ${mapsUrl}`] : []),
       `💳 *Pago:* ${payment}`,
       '',
       '📋 *Productos:*',
@@ -835,9 +948,48 @@
 
   if (sendWaBtnEl) sendWaBtnEl.addEventListener('click', handleSendOrder);
 
+  if (gpsBtnEl) {
+    gpsBtnEl.addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        showFormError('Tu navegador no soporta ubicación GPS. Escribe tu dirección por favor.');
+        return;
+      }
+      hideFormError();
+      gpsBtnEl.disabled = true;
+      gpsBtnEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Obteniendo...';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          gpsCoords = {
+            lat: Number(pos.coords.latitude.toFixed(6)),
+            lng: Number(pos.coords.longitude.toFixed(6))
+          };
+          if (gpsBadgeEl) gpsBadgeEl.classList.remove('hidden');
+          gpsBtnEl.disabled = false;
+          gpsBtnEl.innerHTML = '<i class="fas fa-check"></i> GPS listo';
+          showToast('📍 Ubicación GPS adjuntada');
+        },
+        () => {
+          gpsBtnEl.disabled = false;
+          gpsBtnEl.innerHTML = '<i class="fas fa-location-crosshairs"></i> Usar mi GPS';
+          showFormError('No pudimos obtener tu ubicación. Por favor escribe tu dirección y barrio.');
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    });
+  }
+
+  if (gpsClearBtnEl) {
+    gpsClearBtnEl.addEventListener('click', () => {
+      gpsCoords = null;
+      if (gpsBadgeEl) gpsBadgeEl.classList.add('hidden');
+      if (gpsBtnEl) gpsBtnEl.innerHTML = '<i class="fas fa-location-crosshairs"></i> Usar mi GPS';
+    });
+  }
+
   if (clearCartBtnEl) {
     clearCartBtnEl.addEventListener('click', () => {
       cart = [];
+      openNoteIds.clear();
       saveCart();
       renderProducts(false);
       renderCart();

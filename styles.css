@@ -1663,6 +1663,288 @@ body {
   animation: cardReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* ── Sección Cómo pedir en 3 pasos ── */
+.steps-section {
+  padding: 26px 0 8px;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.step-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 15px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.step-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(192, 90, 34, 0.32);
+}
+
+.step-num {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--primary);
+  background: rgba(192, 90, 34, 0.1);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(192, 90, 34, 0.14), rgba(212, 163, 81, 0.18));
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.step-icon.wa-step {
+  background: rgba(37, 211, 102, 0.14);
+  color: var(--wa-dark);
+}
+
+.step-card h4 {
+  font-size: 0.96rem;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+
+.step-card p {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+/* ── Notas por plato en el carrito ── */
+.cart-item {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.cart-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cart-item-note-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cart-item-note-toggle {
+  align-self: flex-start;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 0;
+}
+
+.cart-item-note-toggle:hover {
+  color: var(--primary);
+}
+
+.cart-item-note-input {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fff;
+  font-family: inherit;
+  font-size: 0.8rem;
+  color: var(--text);
+  outline: none;
+}
+
+.cart-item-note-input:focus {
+  border-color: var(--primary);
+}
+
+/* ── Venta cruzada de bebidas en el carrito ── */
+.cart-upsell {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fff8ef, #fffdfb);
+  border: 1.5px dashed rgba(192, 90, 34, 0.35);
+}
+
+.upsell-head {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.upsell-list {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.upsell-card {
+  min-width: 155px;
+  max-width: 170px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.upsell-card strong {
+  font-size: 0.8rem;
+  line-height: 1.2;
+  color: var(--text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.upsell-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.upsell-card-bottom span {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.upsell-add-btn {
+  border: none;
+  border-radius: 8px;
+  background: var(--text);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 5px 9px;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.15s ease;
+}
+
+.upsell-add-btn:hover {
+  background: var(--primary);
+  transform: scale(1.05);
+}
+
+/* ── Botón GPS en Checkout ── */
+.field-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.field-label-row label {
+  margin-bottom: 0;
+}
+
+.btn-gps {
+  border: 1.5px solid rgba(192, 90, 34, 0.35);
+  background: rgba(192, 90, 34, 0.08);
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+}
+
+.btn-gps:hover:not(:disabled) {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-gps:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.gps-badge {
+  margin-top: 6px;
+  background: rgba(37, 211, 102, 0.12);
+  border: 1px solid rgba(37, 211, 102, 0.4);
+  color: var(--wa-dark);
+  border-radius: 9px;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gps-badge button {
+  background: transparent;
+  border: none;
+  color: var(--wa-dark);
+  font-weight: 800;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 820px) {
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @keyframes spotlightFill {
   from { width: 0%; }
   to { width: 100%; }

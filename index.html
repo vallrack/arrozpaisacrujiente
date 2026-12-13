@@ -7,6 +7,15 @@
   <title>Arroz Paisa Crujiente — Carta Digital &amp; Pedidos por WhatsApp</title>
   <meta name="description"
     content="Pide tu Arroz Paisa Crujiente, salchipapas, hamburguesas y bebidas directo por WhatsApp. Domicilios rápidos y sabor auténtico." />
+  <meta name="theme-color" content="#C05A22" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Arroz Paisa Crujiente — Carta Digital &amp; Pedidos por WhatsApp" />
+  <meta property="og:description" content="🍚🔥 Arma tu pedido en segundos y envíalo directo a nuestro WhatsApp. Domicilios rápidos, sin intermediarios ni recargos." />
+  <meta property="og:image" content="/assets/logo.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Arroz Paisa Crujiente — Carta Digital" />
+  <meta name="twitter:description" content="Pide Arroz Paisa, Salchipapas, Comidas Rápidas y Bebidas directo por WhatsApp." />
+  <meta name="twitter:image" content="/assets/logo.jpg" />
   <link rel="icon" href="./assets/logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -117,6 +126,38 @@
       <span>🍚 Porciones Express, Dúo, Familiar y Súper</span>
     </div>
   </div>
+
+  <!-- Cómo pedir en 3 pasos -->
+  <section class="steps-section" aria-label="Cómo pedir">
+    <div class="container">
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-icon"><i class="fas fa-utensils"></i></div>
+          <div>
+            <h4>Elige tus platos</h4>
+            <p>Explora las categorías y agrega tus favoritos con notas a tu gusto.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-icon"><i class="fas fa-map-marked-alt"></i></div>
+          <div>
+            <h4>Indica entrega y pago</h4>
+            <p>Domicilio con GPS, para recoger o mesa; efectivo o transferencia.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-icon wa-step"><i class="fab fa-whatsapp"></i></div>
+          <div>
+            <h4>Envía por WhatsApp</h4>
+            <p>Tu pedido llega directo a nuestra cocina en tiempo real sin recargos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Promociones activas (se muestra automáticamente si hay promos) -->
   <section id="promos-section" class="promos-section hidden">
@@ -284,6 +325,14 @@
 
       <div id="cart-items-list" class="cart-items-list"></div>
 
+      <!-- Venta cruzada de bebidas / adicionales -->
+      <div id="cart-upsell" class="cart-upsell hidden">
+        <div class="upsell-head">
+          <span><i class="fas fa-glass-cheers"></i> ¿Acompañas con una bebida?</span>
+        </div>
+        <div id="cart-upsell-list" class="upsell-list"></div>
+      </div>
+
       <form id="checkout-form" class="checkout-form hidden" novalidate>
         <div class="form-divider">Datos para tu pedido</div>
 
@@ -311,8 +360,17 @@
         </div>
 
         <div class="field" id="address-field">
-          <label for="cust-address">Dirección y barrio / sector *</label>
+          <div class="field-label-row">
+            <label for="cust-address">Dirección y barrio / sector *</label>
+            <button type="button" id="gps-btn" class="btn-gps">
+              <i class="fas fa-location-crosshairs"></i> Usar mi GPS
+            </button>
+          </div>
           <input type="text" id="cust-address" placeholder="Ej: Calle 10 # 5-20, Barrio Centro" required />
+          <div id="gps-badge" class="gps-badge hidden">
+            <span><i class="fas fa-map-marker-alt"></i> Ubicación GPS adjuntada al pedido</span>
+            <button type="button" id="gps-clear-btn" title="Quitar ubicación GPS">✕</button>
+          </div>
         </div>
 
         <div class="field">
