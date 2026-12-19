@@ -6,7 +6,7 @@
     "currency": "COP",
     "deliveryNote": "El costo del domicilio se confirma según tu sector al recibir el pedido."
   },
-  "updatedAt": "2026-12-13T01:30:24.023Z",
+  "updatedAt": "2026-12-19T01:51:29.814Z",
   "isDemo": false,
   "promotions": [
     {
@@ -51,6 +51,10 @@
     {
       "id": "a1fd954e-a1d8-453b-8c9a-14d07ce23828",
       "name": "Cervezas"
+    },
+    {
+      "id": "1042206c-f8e6-4458-9367-feee61dad8d9",
+      "name": "Combos"
     },
     {
       "id": "35c59923-ab86-4773-9af7-afe4a17ffe48",
@@ -344,6 +348,15 @@
       "categoryId": "a1fd954e-a1d8-453b-8c9a-14d07ce23828",
       "categoryName": "Cervezas",
       "imageUrl": "./assets/uploads/1797124032360-64k9ra9n7gr.jpg"
+    },
+    {
+      "id": "9fa2c8b4-8c6f-4acf-901b-7e735067c0ed",
+      "name": "Combo Duo",
+      "description": "Arroz, porción de papas y gaseosa 250",
+      "price": 15000,
+      "categoryId": "1042206c-f8e6-4458-9367-feee61dad8d9",
+      "categoryName": "Combos",
+      "imageUrl": "./assets/uploads/1797645058614-zz6n9jybai9.jpeg"
     },
     {
       "id": "9085f6ed-dc7f-4be3-b62f-03cd170094d6",
