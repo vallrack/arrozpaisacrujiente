@@ -6,7 +6,7 @@
     "currency": "COP",
     "deliveryNote": "El costo del domicilio se confirma según tu sector al recibir el pedido."
   },
-  "updatedAt": "2026-12-13T01:30:24.023Z",
+  "updatedAt": "2026-12-21T19:45:17.675Z",
   "isDemo": false,
   "promotions": [
     {
@@ -51,6 +51,10 @@
     {
       "id": "a1fd954e-a1d8-453b-8c9a-14d07ce23828",
       "name": "Cervezas"
+    },
+    {
+      "id": "1042206c-f8e6-4458-9367-feee61dad8d9",
+      "name": "Combos"
     },
     {
       "id": "35c59923-ab86-4773-9af7-afe4a17ffe48",
@@ -346,6 +350,24 @@
       "imageUrl": "./assets/uploads/1797124032360-64k9ra9n7gr.jpg"
     },
     {
+      "id": "9fa2c8b4-8c6f-4acf-901b-7e735067c0ed",
+      "name": "Combo Duo",
+      "description": "Arroz, porción de papas y gaseosa 250",
+      "price": 15000,
+      "categoryId": "1042206c-f8e6-4458-9367-feee61dad8d9",
+      "categoryName": "Combos",
+      "imageUrl": "./assets/uploads/1797645058614-zz6n9jybai9.jpeg"
+    },
+    {
+      "id": "444d1f0f-fd97-484d-b786-34d7d51e152c",
+      "name": "Combo Duo Express Promo",
+      "description": "",
+      "price": 25000,
+      "categoryId": "1042206c-f8e6-4458-9367-feee61dad8d9",
+      "categoryName": "Combos",
+      "imageUrl": "./assets/uploads/1797882283104-jtia16gk2n.webp"
+    },
+    {
       "id": "9085f6ed-dc7f-4be3-b62f-03cd170094d6",
       "name": "Compo Express",
       "description": "Porción Express + Gaseosa 250ml + Porción de Papas",
@@ -388,16 +410,16 @@
       "price": 25900,
       "categoryId": "35c59923-ab86-4773-9af7-afe4a17ffe48",
       "categoryName": "Comidas Rápidas",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797810741038-ziaeypllz4n.webp"
     },
     {
       "id": "243d9e7e-6232-4f81-bb5d-69428f907f92",
       "name": "Hamburguesa Sencilla",
-      "description": "",
+      "description": "No trae chuleta de Cerdo Ahumada",
       "price": 20900,
       "categoryId": "35c59923-ab86-4773-9af7-afe4a17ffe48",
       "categoryName": "Comidas Rápidas",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797810763415-elqaae494ov.webp"
     },
     {
       "id": "ca061678-fff2-4e82-b21d-bedd3d0063c6",
@@ -433,7 +455,7 @@
       "price": 12000,
       "categoryId": "35c59923-ab86-4773-9af7-afe4a17ffe48",
       "categoryName": "Comidas Rápidas",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797810773666-w78g6p2t56b.webp"
     },
     {
       "id": "bd265d15-61d5-4951-af3c-c8929e1ee86a",
@@ -442,7 +464,7 @@
       "price": 15000,
       "categoryId": "35c59923-ab86-4773-9af7-afe4a17ffe48",
       "categoryName": "Comidas Rápidas",
-      "imageUrl": ""
+      "imageUrl": "./assets/uploads/1797810726007-ws18aco3xjn.webp"
     },
     {
       "id": "2b85cd6a-0e85-4719-9916-89359adbd835",

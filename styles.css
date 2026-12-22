@@ -1532,6 +1532,47 @@ body {
   padding: 0 4px;
 }
 
+/* ── Productos Agotados ── */
+.product-card.out-of-stock {
+  opacity: 0.78;
+}
+
+.product-card.out-of-stock .product-img-wrap img,
+.product-card.out-of-stock .product-placeholder {
+  filter: grayscale(85%);
+}
+
+.sold-out-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #c62828;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(198, 40, 40, 0.35);
+}
+
+.btn-sold-out {
+  flex: 1;
+  background: #eee7dd;
+  color: #7A6958;
+  border: 1px dashed #d3c5b4;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: not-allowed;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
 /* ── Cómo pedir en 3 pasos ── */
 .steps-section {
   padding: 20px 0 36px;

@@ -274,7 +274,7 @@
 
   function startHeroSpotlight() {
     clearInterval(spotlightTimer);
-    spotlightProducts = (menuData.products || []).filter(p => p.imageUrl && p.imageUrl.trim() !== '');
+    spotlightProducts = (menuData.products || []).filter(p => p.available !== false && p.imageUrl && p.imageUrl.trim() !== '');
     if (spotlightProducts.length === 0) {
       if (heroSpotlightAddEl) heroSpotlightAddEl.classList.add('hidden');
       if (heroNextSlideEl) heroNextSlideEl.classList.add('hidden');
@@ -294,7 +294,7 @@
 
   function renderFeaturedBand() {
     if (!featuredSectionEl || !featuredRailEl) return;
-    const withPhoto = (menuData.products || []).filter(p => p.imageUrl && p.imageUrl.trim() !== '');
+    const withPhoto = (menuData.products || []).filter(p => p.available !== false && p.imageUrl && p.imageUrl.trim() !== '');
     if (withPhoto.length === 0) {
       featuredSectionEl.classList.add('hidden');
       return;
@@ -443,6 +443,16 @@
     modalProdCatEl.textContent = prod.categoryName || 'Carta';
     modalProdTitleEl.textContent = prod.name;
     modalProdDescEl.textContent = prod.description || 'Preparado al momento con ingredientes frescos.';
+    const isAvailable = prod.available !== false;
+    if (modalAddBtnEl) {
+      modalAddBtnEl.disabled = !isAvailable;
+      modalAddBtnEl.innerHTML = isAvailable
+        ? '<i class="fas fa-shopping-bag"></i> Agregar al Pedido'
+        : '<i class="fas fa-ban"></i> Agotado por hoy';
+    }
+    if (modalWaBtnEl) {
+      modalWaBtnEl.style.display = isAvailable ? '' : 'none';
+    }
     updateModalQtyUI();
 
     productModalBackdropEl.classList.remove('hidden');
@@ -612,6 +622,7 @@
 
     productsGridEl.innerHTML = pageList.map((prod, idx) => {
       const qty = getCartQty(prod.id);
+      const isAvailable = prod.available !== false;
       const emoji = getCategoryEmoji(prod.categoryName);
       const hasPhoto = Boolean(prod.imageUrl && prod.imageUrl.trim());
       const quickMsg = `Hola, quiero pedir 1x ${prod.name} (${formatCOP(prod.price)}) desde la web.`;
@@ -622,7 +633,9 @@
         ? `<img src="${escapeHtml(prod.imageUrl)}" alt="${escapeHtml(prod.name)}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'product-placeholder\\'>${emoji}<span>${escapeHtml(prod.categoryName || 'Carta')}</span></div>'" />`
         : `<div class="product-placeholder">${emoji}<span>${escapeHtml(prod.categoryName || 'Carta')}</span></div>`;
 
-      const actionHtml = qty > 0
+      const actionHtml = !isAvailable
+        ? `<button type="button" class="btn-sold-out" disabled><i class="fas fa-ban"></i> Agotado por hoy</button>`
+        : qty > 0
         ? `
           <div class="qty-control">
             <button type="button" class="qty-btn" data-action="dec" data-id="${escapeHtml(prod.id)}" aria-label="Restar">−</button>
@@ -637,10 +650,11 @@
         `;
 
       return `
-        <article class="product-card ${hasPhoto ? 'has-photo' : ''}" style="${cardAnimStyle}">
+        <article class="product-card ${hasPhoto ? 'has-photo' : ''} ${!isAvailable ? 'out-of-stock' : ''}" style="${cardAnimStyle}">
           <div class="product-img-wrap" data-quickview="${escapeHtml(prod.id)}">
             ${imgHtml}
             <span class="product-cat-badge">${escapeHtml(prod.categoryName || 'Carta')}</span>
+            ${!isAvailable ? '<span class="sold-out-badge">🚫 AGOTADO</span>' : ''}
             <span class="product-price-pill">${formatCOP(prod.price)}</span>
             <span class="product-zoom-hint"><i class="fas fa-expand-alt"></i></span>
           </div>
@@ -649,9 +663,10 @@
             <p class="product-desc">${escapeHtml(prod.description || 'Preparado al momento con ingredientes frescos.')}</p>
             <div class="product-actions">
               ${actionHtml}
+              ${isAvailable ? `
               <a href="${buildWaLink(quickMsg)}" target="_blank" rel="noopener" class="btn-direct-wa" title="Pedir directo por WhatsApp">
                 <i class="fab fa-whatsapp"></i> Pedir
-              </a>
+              </a>` : ''}
             </div>
           </div>
         </article>
@@ -707,7 +722,7 @@
     }
 
     const drinkSuggestions = (menuData.products || [])
-      .filter(p => isDrinkCategory(p.categoryName) && !cartIds.has(p.id))
+      .filter(p => p.available !== false && isDrinkCategory(p.categoryName) && !cartIds.has(p.id))
       .slice(0, 6);
 
     if (drinkSuggestions.length === 0) {
