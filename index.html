@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arroz Paisa Crujiente — Carta Digital &amp; Pedidos por WhatsApp</title>
+  <meta name="description"
+    content="Pide tu Arroz Paisa Crujiente, salchipapas, hamburguesas y bebidas directo por WhatsApp. Domicilios rápidos y sabor auténtico." />
+  <meta name="theme-color" content="#C05A22" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Arroz Paisa Crujiente — Carta Digital &amp; Pedidos por WhatsApp" />
+  <meta property="og:description"
+    content="🍚🔥 Arma tu pedido en segundos y envíalo directo a nuestro WhatsApp. Domicilios rápidos, sin intermediarios ni recargos." />
+  <meta property="og:image" content="/assets/logo.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Arroz Paisa Crujiente — Carta Digital" />
+  <meta name="twitter:description"
+    content="Pide Arroz Paisa, Salchipapas, Comidas Rápidas y Bebidas directo por WhatsApp." />
+  <meta name="twitter:image" content="/assets/logo.jpg" />
+  <link rel="icon" href="./assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <!-- Barra de progreso superior -->
+  <div id="scroll-progress" class="scroll-progress"></div>
+
+  <!-- Header flotante minimalista -->
+  <header id="topbar" class="topbar">
+    <div class="container topbar-inner">
+      <a href="#inicio" class="brand">
+        <div class="brand-logo-ring">
+          <img src="./assets/logo.jpg" alt="Arroz Paisa Crujiente" class="brand-logo"
+            onerror="this.style.display='none'" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-name" id="brand-name">Arroz Paisa Crujiente</span>
+          <span class="brand-sub"><span class="live-dot"></span> Cocina activa · WhatsApp directo</span>
+        </div>
+      </a>
+
+      <nav class="topbar-nav" aria-label="Navegación rápida">
+        <a href="#destacados">Favoritos</a>
+        <a href="#carta">La Carta</a>
+        <a href="#como-pedir">Cómo Pedir</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a id="header-wa-btn" href="https://wa.me/573009982777" target="_blank" rel="noopener" class="btn-wa-outline">
+          <i class="fab fa-whatsapp"></i>
+          <span>Asesor</span>
+        </a>
+        <button type="button" id="open-cart-btn" class="btn-cart" aria-label="Abrir carrito de pedido">
+          <i class="fas fa-shopping-bag"></i>
+          <span id="cart-count-badge" class="cart-badge">0</span>
+          <span class="cart-label">Mi Pedido</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Editorial Audaz -->
+  <section id="inicio" class="hero">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="hero-ambient hero-ambient-1"></div>
+    <div class="hero-ambient hero-ambient-2"></div>
+
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <div class="hero-kicker-row">
+          <span class="hero-pill"><i class="fas fa-fire"></i> Fresco · Abundante · Crujiente</span>
+          <span id="hero-visit-pill" class="visit-pill hidden">
+            <i class="fas fa-eye"></i> <strong id="hero-visit-count">0</strong> visitas
+          </span>
+        </div>
+
+        <h1 class="hero-headline">
+          Sabor que <span class="stroke-word">suena</span><br />
+          y <span class="highlight">enamora</span> en cada bocado.
+        </h1>
+
+        <p id="hero-tagline">Arma tu pedido aquí en segundos y envíalo directo a nuestro WhatsApp oficial sin
+          intermediarios ni recargos.</p>
+
+        <div class="hero-buttons">
+          <a href="#carta" class="btn-primary btn-shimmer">
+            <i class="fas fa-utensils"></i> Explorar la Carta
+          </a>
+          <a id="hero-wa-btn"
+            href="https://wa.me/573009982777?text=Hola%20Arroz%20Paisa%20Crujiente%2C%20quiero%20hacer%20un%20pedido"
+            target="_blank" rel="noopener" class="btn-whatsapp btn-shimmer">
+            <i class="fab fa-whatsapp"></i> Pedir por WhatsApp
+          </a>
+        </div>
+
+        <!-- Bento Mini-Stats -->
+        <div class="hero-bento-stats">
+          <div class="bento-stat">
+            <strong id="stat-products-count">+40</strong>
+            <span>Platos y bebidas</span>
+          </div>
+          <div class="bento-stat">
+            <strong>0%</strong>
+            <span>Recargo por apps</span>
+          </div>
+          <div class="bento-stat">
+            <strong><i class="fas fa-bolt"></i> Vivo</strong>
+            <span>Directo a cocina</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deck Interactivo 3D + Sello Giratorio -->
+      <div class="hero-visual">
+        <div class="hero-card-glow"></div>
+
+        <!-- Sello Circular Giratorio -->
+        <div class="rotating-seal" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="112" height="112">
+            <defs>
+              <path id="sealCircle" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+            </defs>
+            <text fill="#C05A22" font-size="10.2" font-weight="800" letter-spacing="2.3">
+              <textPath href="#sealCircle">ARROZ PAISA • CRUJIENTE • SABOR REAL • </textPath>
+            </text>
+          </svg>
+          <span class="seal-center">🔥</span>
+        </div>
+
+        <div class="hero-showcase">
+          <!-- Tarjetas traseras del deck para efecto 3D -->
+          <div class="deck-back deck-back-2" aria-hidden="true"></div>
+          <div class="deck-back deck-back-1" aria-hidden="true"></div>
+
+          <div class="hero-logo-frame">
+            <img id="hero-spotlight-img" src="./assets/logo.jpg" alt="Arroz Paisa Crujiente"
+              onerror="this.src='./assets/logo.jpg'" />
+            <div class="hero-img-scrim"></div>
+            <div class="hero-top-chip">
+              <i class="fas fa-crown"></i> <span id="hero-spotlight-tag">Recomendado</span>
+            </div>
+            <button type="button" id="hero-next-slide" class="hero-deck-next" title="Ver siguiente plato destacado"
+              aria-label="Siguiente plato">
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <div class="hero-spotlight-card" id="hero-spotlight-card">
+            <div class="spotlight-progress-track">
+              <div id="spotlight-progress-bar" class="spotlight-progress-bar"></div>
+            </div>
+            <div class="spotlight-info">
+              <small id="hero-spotlight-cat">Atención Directa</small>
+              <strong id="hero-spotlight-title">Arroz Paisa Crujiente</strong>
+              <span id="hero-spotlight-price">+57 300 998 2777</span>
+            </div>
+            <button type="button" id="hero-spotlight-add" class="spotlight-btn hidden" title="Agregar al pedido">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cinta Marquee Dinámica -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <span>🔥 Chicharrón crujiente al instante</span>
+      <span>★ Porciones Express · Dúo · Familiar · Súper</span>
+      <span>🛵 Domicilios rápidos con GPS</span>
+      <span>📲 Pedido directo sin recargos de apps</span>
+      <span>💳 Efectivo · Nequi · Transferencia</span>
+      <span>🔥 Chicharrón crujiente al instante</span>
+      <span>★ Porciones Express · Dúo · Familiar · Súper</span>
+      <span>🛵 Domicilios rápidos con GPS</span>
+      <span>📲 Pedido directo sin recargos de apps</span>
+      <span>💳 Efectivo · Nequi · Transferencia</span>
+    </div>
+  </div>
+
+  <!-- Banda Dark Espresso: Estrellas de la Casa (Contraste editorial de marca) -->
+  <section id="destacados" class="featured-band hidden">
+    <div class="container">
+      <div class="featured-head">
+        <div>
+          <span class="featured-eyebrow"><i class="fas fa-fire-alt"></i> SELECCIÓN DEL CHEF</span>
+          <h2>Favoritos con <span class="gold-text">Foto Real</span></h2>
+        </div>
+        <a href="#carta" class="featured-see-all">Ver toda la carta <i class="fas fa-arrow-down"></i></a>
+      </div>
+      <div id="featured-rail" class="featured-rail"></div>
+    </div>
+  </section>
+
+  <!-- Promociones activas (se muestra automáticamente si hay promos) -->
+  <section id="promos-section" class="promos-section hidden">
+    <div class="container">
+      <div class="section-head">
+        <h2><i class="fas fa-tags"></i> Promociones Activas</h2>
+        <p>Aprovecha nuestros descuentos directos por WhatsApp</p>
+      </div>
+      <div id="promos-grid" class="promos-grid"></div>
+    </div>
+  </section>
+
+  <!-- Catálogo / Menú -->
+  <main id="carta" class="menu-section">
+    <div class="container">
+      <div class="menu-controls">
+        <div class="section-head">
+          <span class="section-eyebrow">MENÚ INTERACTIVO</span>
+          <h2><i class="fas fa-bowl-food"></i> Nuestra Carta</h2>
+          <p>Toca cualquier plato para ver detalles, agregarlo al carrito o enviarlo por WhatsApp</p>
+        </div>
+
+        <div class="search-wrap">
+          <i class="fas fa-search"></i>
+          <input type="search" id="search-input" placeholder="Buscar arroz, salchipapa, bebida..." autocomplete="off" />
+        </div>
+      </div>
+
+      <!-- Filtros de categoría -->
+      <div id="category-tabs" class="category-tabs" role="tablist" aria-label="Categorías del menú"></div>
+
+      <!-- Barra de resumen, ordenamiento, tamaño de página y vista -->
+      <div class="catalog-toolbar">
+        <div id="catalog-count" class="catalog-count">Cargando platos...</div>
+        <div class="catalog-tools">
+          <label class="tool-select-wrap">
+            <i class="fas fa-sort-amount-down"></i>
+            <select id="sort-select" aria-label="Ordenar productos">
+              <option value="featured">Destacados (con foto)</option>
+              <option value="name_asc">Nombre (A → Z)</option>
+              <option value="price_asc">Menor precio primero</option>
+              <option value="price_desc">Mayor precio primero</option>
+            </select>
+          </label>
+          <label class="tool-select-wrap">
+            <i class="fas fa-th-large"></i>
+            <select id="per-page-select" aria-label="Platos por página">
+              <option value="8" selected>8 por página</option>
+              <option value="12">12 por página</option>
+              <option value="16">16 por página</option>
+            </select>
+          </label>
+          <div class="view-toggle" role="group" aria-label="Modo de visualización">
+            <button type="button" id="view-grid-btn" class="view-btn active" title="Vista tarjetas"><i
+                class="fas fa-th-large"></i></button>
+            <button type="button" id="view-list-btn" class="view-btn" title="Vista lista compacta"><i
+                class="fas fa-list"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid de productos -->
+      <div id="products-grid" class="products-grid">
+        <div class="loading-box">
+          <div class="spinner"></div>
+          <p>Cargando carta deliciosa...</p>
+        </div>
+      </div>
+
+      <!-- Paginación -->
+      <nav id="pagination-bar" class="pagination-bar hidden" aria-label="Paginación de platos"></nav>
+    </div>
+  </main>
+
+  <!-- Cómo pedir en 3 pasos -->
+  <section id="como-pedir" class="steps-section" aria-label="Cómo pedir">
+    <div class="container">
+      <div class="steps-head">
+        <span class="section-eyebrow">FÁCIL Y SIN INTERMEDIARIOS</span>
+        <h3>Tu pedido listo en 3 pasos</h3>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon"><i class="fas fa-utensils"></i></div>
+          <div>
+            <h4>Arma tu pedido</h4>
+            <p>Elige platos, bebidas y escribe notas por cada ítem a tu gusto.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon"><i class="fas fa-map-marked-alt"></i></div>
+          <div>
+            <h4>Entrega y pago</h4>
+            <p>Domicilio con GPS, recoger o mesa; efectivo o transferencia.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon wa-step"><i class="fab fa-whatsapp"></i></div>
+          <div>
+            <h4>Directo a cocina</h4>
+            <p>Un clic abre tu WhatsApp con el pedido armado para confirmar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banner inferior tipográfico -->
+  <section class="cta-banner">
+    <div class="container cta-inner">
+      <div class="cta-watermark" aria-hidden="true">CRUJIENTE</div>
+      <div class="cta-copy">
+        <span class="cta-pill">ATENCIÓN PERSONALIZADA</span>
+        <h3>¿Antojo inmediato o pedido especial?</h3>
+        <p>Escríbenos directo por WhatsApp para eventos, porciones grandes o asesoría rápida.</p>
+      </div>
+      <a id="footer-wa-btn"
+        href="https://wa.me/573009982777?text=Hola%2C%20quisiera%20hacer%20una%20consulta%20o%20pedido" target="_blank"
+        rel="noopener" class="btn-whatsapp btn-shimmer">
+        <i class="fab fa-whatsapp"></i> Chatear por WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-row">
+        <img src="./assets/logo.jpg" alt="Logo" class="footer-logo" onerror="this.style.display='none'" />
+        <div>
+          <p>© <span id="footer-year">2026</span> <strong>Dprogramadores y Arroz Paisa
+              Crujiente</strong> · Pedidos
+            directos sin intermediarios</p>
+          <p class="footer-note" id="footer-delivery-note">El costo del domicilio se confirma según tu sector al recibir
+            el pedido.</p>
+        </div>
+      </div>
+      <div class="visit-counter-box" title="Total de visitas a nuestra carta digital">
+        <i class="fas fa-eye"></i>
+        <span>Visitas a la carta:</span>
+        <strong id="footer-visit-count">—</strong>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón subir arriba -->
+  <button type="button" id="scroll-top-btn" class="scroll-top-btn hidden" title="Volver al inicio"
+    aria-label="Volver arriba">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Barra flotante de carrito -->
+  <div id="floating-cart-bar" class="floating-cart-bar hidden">
+    <div class="floating-cart-info">
+      <span id="floating-cart-count">0 productos</span>
+      <strong id="floating-cart-total">$0</strong>
+    </div>
+    <button type="button" id="floating-open-cart" class="btn-whatsapp btn-shimmer">
+      <i class="fas fa-shopping-bag"></i> Revisar y Enviar
+    </button>
+  </div>
+
+  <!-- Botón flotante de WhatsApp directo -->
+  <a id="floating-wa-btn" href="https://wa.me/573009982777?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank"
+    rel="noopener" class="floating-wa-btn" title="Pedir directo por WhatsApp" aria-label="Pedir por WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Modal Vista Rápida del Plato -->
+  <div id="product-modal-backdrop" class="modal-backdrop hidden" aria-hidden="true">
+    <div id="product-modal" class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-prod-title">
+      <button type="button" id="close-modal-btn" class="modal-close-btn" aria-label="Cerrar detalle">
+        <i class="fas fa-times"></i>
+      </button>
+      <div id="modal-prod-media" class="modal-media"></div>
+      <div class="modal-body">
+        <span id="modal-prod-cat" class="modal-cat"></span>
+        <h3 id="modal-prod-title"></h3>
+        <p id="modal-prod-desc"></p>
+        <div class="modal-price-row">
+          <span id="modal-prod-price" class="modal-price"></span>
+          <div class="modal-qty-box">
+            <button type="button" id="modal-qty-dec" class="qty-btn">−</button>
+            <span id="modal-qty-val">1</span>
+            <button type="button" id="modal-qty-inc" class="qty-btn">+</button>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="modal-add-btn" class="btn-primary btn-shimmer">
+            <i class="fas fa-shopping-bag"></i> Agregar al Pedido
+          </button>
+          <a id="modal-wa-btn" href="#" target="_blank" rel="noopener" class="btn-whatsapp">
+            <i class="fab fa-whatsapp"></i> Pedir solo este
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawer / Modal del Carrito -->
+  <div id="cart-backdrop" class="cart-backdrop hidden" aria-hidden="true"></div>
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Carrito de compras">
+    <div class="drawer-header">
+      <div>
+        <h3><i class="fas fa-shopping-bag"></i> Tu Pedido</h3>
+        <small>Se enviará directo a nuestro WhatsApp</small>
+      </div>
+      <button type="button" id="close-cart-btn" class="close-btn" aria-label="Cerrar carrito">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="cart-empty" class="cart-empty">
+        <div class="empty-icon">🍚</div>
+        <h4>Tu carrito está vacío</h4>
+        <p>Elige tus platos favoritos de la carta para armar tu pedido.</p>
+      </div>
+
+      <div id="cart-items-list" class="cart-items-list"></div>
+
+      <!-- Venta cruzada de bebidas / adicionales -->
+      <div id="cart-upsell" class="cart-upsell hidden">
+        <div class="upsell-head">
+          <span><i class="fas fa-glass-cheers"></i> ¿Acompañas con una bebida?</span>
+        </div>
+        <div id="cart-upsell-list" class="upsell-list"></div>
+      </div>
+
+      <form id="checkout-form" class="checkout-form hidden" novalidate>
+        <div class="form-divider">Datos para tu pedido</div>
+
+        <div class="field">
+          <label>Modalidad de entrega *</label>
+          <div class="modality-grid">
+            <label class="modality-option">
+              <input type="radio" name="modality" value="Domicilio" checked />
+              <span><i class="fas fa-motorcycle"></i> Domicilio</span>
+            </label>
+            <label class="modality-option">
+              <input type="radio" name="modality" value="Para Recoger" />
+              <span><i class="fas fa-store"></i> Recoger</span>
+            </label>
+            <label class="modality-option">
+              <input type="radio" name="modality" value="Comer Aquí" />
+              <span><i class="fas fa-utensils"></i> Mesa</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cust-name">Nombre completo *</label>
+          <input type="text" id="cust-name" placeholder="Ej: Carlos Pérez" required />
+        </div>
+
+        <div class="field" id="address-field">
+          <div class="field-label-row">
+            <label for="cust-address">Dirección y barrio / sector *</label>
+            <button type="button" id="gps-btn" class="btn-gps">
+              <i class="fas fa-location-crosshairs"></i> Usar mi GPS
+            </button>
+          </div>
+          <input type="text" id="cust-address" placeholder="Ej: Calle 10 # 5-20, Barrio Centro" required />
+          <div id="gps-badge" class="gps-badge hidden">
+            <span><i class="fas fa-map-marker-alt"></i> Ubicación GPS adjuntada al pedido</span>
+            <button type="button" id="gps-clear-btn" title="Quitar ubicación GPS">✕</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Método de pago *</label>
+          <div class="payment-grid">
+            <label class="payment-option">
+              <input type="radio" name="payment" value="Efectivo" checked />
+              <span><i class="fas fa-money-bill-wave"></i> Efectivo</span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="Transferencia" />
+              <span><i class="fas fa-qrcode"></i> Transferencia / Nequi</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cust-notes">Notas o indicaciones (opcional)</label>
+          <textarea id="cust-notes" rows="2" placeholder="Ej: Sin cebolla, por favor enviar servilletas..."></textarea>
+        </div>
+
+        <p id="form-error" class="form-error hidden"></p>
+      </form>
+    </div>
+
+    <div id="drawer-footer" class="drawer-footer hidden">
+      <div class="summary-row">
+        <span>Subtotal productos</span>
+        <strong id="drawer-subtotal">$0</strong>
+      </div>
+      <p class="summary-hint" id="drawer-delivery-hint">🛵 El costo del domicilio se confirma según tu sector.</p>
+      <div class="drawer-actions">
+        <button type="button" id="send-wa-btn" class="btn-whatsapp btn-block btn-shimmer">
+          <i class="fab fa-whatsapp"></i> Enviar Pedido por WhatsApp
+        </button>
+        <button type="button" id="clear-cart-btn" class="btn-clear">
+          <i class="fas fa-trash-alt"></i> Vaciar carrito
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast notificación -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="./app.js"></script>
+</body>
+
+</html>

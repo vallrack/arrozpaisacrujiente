@@ -1,0 +1,524 @@
+{
+  "restaurant": {
+    "name": "Arroz Paisa Crujiente",
+    "tagline": "Arma tu pedido aquí en segundos y envíalo directo a nuestro WhatsApp oficial sin intermediarios ni recargos.",
+    "whatsapp": "573009982777",
+    "currency": "COP",
+    "deliveryNote": "El costo del domicilio se confirma según tu sector al recibir el pedido."
+  },
+  "updatedAt": "2026-12-22T23:28:31.697Z",
+  "isDemo": false,
+  "promotions": [
+    {
+      "id": "c5b21283-3833-4971-923f-c3a505c674ae",
+      "nombre": "Descuento Promocional 2000",
+      "descripcion": "",
+      "badge": "$2.000 OFF",
+      "codigoCupon": null
+    },
+    {
+      "id": "21846cb6-c677-4819-988b-aff2d7efe408",
+      "nombre": "Descuentos de promoción 1000",
+      "descripcion": "",
+      "badge": "$1.000 OFF",
+      "codigoCupon": null
+    },
+    {
+      "id": "7e91e2ba-6a49-46dc-be4f-c22f85ed0aed",
+      "nombre": "Descuento Promocional 500 pesos",
+      "descripcion": "",
+      "badge": "$500 OFF",
+      "codigoCupon": null
+    }
+  ],
+  "categories": [
+    {
+      "id": "47038e25-9c1d-46dc-82f0-e18319fa4693",
+      "name": "Arróz Paisa"
+    },
+    {
+      "id": "db97434d-9e15-48fd-864b-27bf6ba345e7",
+      "name": "Arróz Premiun"
+    },
+    {
+      "id": "c95ca960-965c-44bd-9e71-1dac2346e3a3",
+      "name": "Arróz Ranchero"
+    },
+    {
+      "id": "3d67c3a8-b72c-476e-8ac3-75fdf93abc12",
+      "name": "Arróz Tradicional"
+    },
+    {
+      "id": "a1fd954e-a1d8-453b-8c9a-14d07ce23828",
+      "name": "Cervezas"
+    },
+    {
+      "id": "1042206c-f8e6-4458-9367-feee61dad8d9",
+      "name": "Combos"
+    },
+    {
+      "id": "35c59923-ab86-4773-9af7-afe4a17ffe48",
+      "name": "Comidas Rápidas"
+    },
+    {
+      "id": "0514aac8-f651-44f4-a3aa-875f45c58e45",
+      "name": "Gaseosas"
+    },
+    {
+      "id": "0450c327-2ef5-4cff-b36d-a4694c0c5aca",
+      "name": "Platos Fuertes"
+    }
+  ],
+  "products": [
+    {
+      "id": "5fe9d924-4aff-4fe1-b462-3886c9fe42a5",
+      "name": "Aguas",
+      "description": "Agua Cristal 600",
+      "price": 2000,
+      "categoryId": "0514aac8-f651-44f4-a3aa-875f45c58e45",
+      "categoryName": "Gaseosas",
+      "imageUrl": "./assets/uploads/1791678645186-wyv8yrcg03.png",
+      "available": true
+    },
+    {
+      "id": "0bf955d0-9456-4d64-92f3-e790ab9274c8",
+      "name": "Arróz Paisa - DUO",
+      "description": "Para 2 personas. Ingredientes: Pollo, Cerdo, Chicharrón, Plátano maduro, Maicitos",
+      "price": 30000,
+      "categoryId": "47038e25-9c1d-46dc-82f0-e18319fa4693",
+      "categoryName": "Arróz Paisa",
+      "imageUrl": "./assets/uploads/1797121712746-diyzymu4uz.png",
+      "available": true
+    },
+    {
+      "id": "d2edb150-b869-4f93-ac3f-d6d540183321",
+      "name": "Arróz Paisa - EXPRESS",
+      "description": "Para 1 personas. Ingredientes: Pollo, Cerdo, Chicharrón, Plátano maduro, Maicitos",
+      "price": 9000,
+      "categoryId": "47038e25-9c1d-46dc-82f0-e18319fa4693",
+      "categoryName": "Arróz Paisa",
+      "imageUrl": "./assets/uploads/1797121724549-zjv9ni7proa.png",
+      "available": true
+    },
+    {
+      "id": "4f35a595-4b48-42e3-96f9-2367c18676d1",
+      "name": "Arróz Paisa - FAMILIAR",
+      "description": "Para 5 personas. Ingredientes: Pollo, Cerdo, Chicharrón, Plátano maduro, Maicitos",
+      "price": 50000,
+      "categoryId": "47038e25-9c1d-46dc-82f0-e18319fa4693",
+      "categoryName": "Arróz Paisa",
+      "imageUrl": "./assets/uploads/1797121732431-vjwwdgo4xjn.png",
+      "available": true
+    },
+    {
+      "id": "9f4d01f1-9904-4b79-811e-1e7d06a98cf3",
+      "name": "Arróz Paisa - MEGA PAISA",
+      "description": "Para 10 personas. Ingredientes: Pollo, Cerdo, Chicharrón, Plátano maduro, Maicitos",
+      "price": 85000,
+      "categoryId": "47038e25-9c1d-46dc-82f0-e18319fa4693",
+      "categoryName": "Arróz Paisa",
+      "imageUrl": "./assets/uploads/1797121741520-yn00yk0w51a.png",
+      "available": true
+    },
+    {
+      "id": "23d5b441-97aa-43b1-bb86-5491b9fefc7f",
+      "name": "Arróz Paisa - PERSONAL",
+      "description": "Para 1 personas. Ingredientes: Pollo, Cerdo, Chicharrón, Plátano maduro, Maicitos",
+      "price": 17000,
+      "categoryId": "47038e25-9c1d-46dc-82f0-e18319fa4693",
+      "categoryName": "Arróz Paisa",
+      "imageUrl": "./assets/uploads/1797121749904-670v1njzvty.png",
+      "available": true
+    },
+    {
+      "id": "426e3aaa-b452-4067-b843-9b474481f195",
+      "name": "Arróz Paisa - SUPER FAMILIAR",
+      "description": "Para 7 personas. Ingredientes: Pollo, Cerdo, Chicharrón, Plátano maduro, Maicitos",
+      "price": 65000,
+      "categoryId": "47038e25-9c1d-46dc-82f0-e18319fa4693",
+      "categoryName": "Arróz Paisa",
+      "imageUrl": "./assets/uploads/1797121760728-4n5gq6243x3.png",
+      "available": true
+    },
+    {
+      "id": "cd3957ff-4c0a-4115-9373-69ba634cd483",
+      "name": "Arróz Paisa - TRIO",
+      "description": "Para 3 personas. Ingredientes: Pollo, Cerdo, Chicharrón, Plátano maduro, Maicitos",
+      "price": 40000,
+      "categoryId": "47038e25-9c1d-46dc-82f0-e18319fa4693",
+      "categoryName": "Arróz Paisa",
+      "imageUrl": "./assets/uploads/1797121769006-f2pjknob6qg.png",
+      "available": true
+    },
+    {
+      "id": "42365bbd-e86d-4c46-a6da-c45bf7b57196",
+      "name": "Arroz paisa - Trio (3 personas)",
+      "description": "(Pollo, Cerdo, Chicharrón, Plátano Maduro, Maicitos)",
+      "price": 40000,
+      "categoryId": "0450c327-2ef5-4cff-b36d-a4694c0c5aca",
+      "categoryName": "Platos Fuertes",
+      "imageUrl": "./assets/uploads/1797121784748-km5flbovvf8.png",
+      "available": true
+    },
+    {
+      "id": "3b441118-cb6a-401e-b50e-fd00d4273e47",
+      "name": "Arroz paisa (Mega paisa - 10 personas)",
+      "description": "(Pollo, Cerdo, Chicharrón, Plátano Maduro, Maicitos)",
+      "price": 85000,
+      "categoryId": "0450c327-2ef5-4cff-b36d-a4694c0c5aca",
+      "categoryName": "Platos Fuertes",
+      "imageUrl": "./assets/uploads/1797121792267-qhnznlw4nt.png",
+      "available": true
+    },
+    {
+      "id": "07eea501-f347-4924-97cb-8463a151999f",
+      "name": "Arroz Paisa Crujiente",
+      "description": "",
+      "price": 12000,
+      "categoryId": "0450c327-2ef5-4cff-b36d-a4694c0c5aca",
+      "categoryName": "Platos Fuertes",
+      "imageUrl": "",
+      "available": true
+    },
+    {
+      "id": "cbd73770-804d-4e49-911a-ae812f324a6f",
+      "name": "Arróz Premiun - DUO",
+      "description": "Para 2 personas. Ingredientes: Pollo, Pernil de Cerdo, Costilla ahumada, Chicharrón, Chorizo de Ternera, Plátano maduro, Maicitos",
+      "price": 35000,
+      "categoryId": "db97434d-9e15-48fd-864b-27bf6ba345e7",
+      "categoryName": "Arróz Premiun",
+      "imageUrl": "./assets/uploads/1797123527345-wtsb4o537bo.png",
+      "available": true
+    },
+    {
+      "id": "b9eddbea-7340-4750-8158-2c00f6df0881",
+      "name": "Arróz Premiun - FAMILIAR",
+      "description": "Para 5 personas. Ingredientes: Pollo, Pernil de Cerdo, Costilla ahumada, Chicharrón, Chorizo de Ternera, Plátano maduro, Maicitos",
+      "price": 62000,
+      "categoryId": "db97434d-9e15-48fd-864b-27bf6ba345e7",
+      "categoryName": "Arróz Premiun",
+      "imageUrl": "./assets/uploads/1797123533201-w6nh0d7iy8n.png",
+      "available": true
+    },
+    {
+      "id": "5c7100be-dd25-4390-93cc-ef3f098a93a6",
+      "name": "Arróz Premiun - MEGA PAISA",
+      "description": "Para 10 personas. Ingredientes: Pollo, Pernil de Cerdo, Costilla ahumada, Chicharrón, Chorizo de Ternera, Plátano maduro, Maicitos",
+      "price": 95000,
+      "categoryId": "db97434d-9e15-48fd-864b-27bf6ba345e7",
+      "categoryName": "Arróz Premiun",
+      "imageUrl": "./assets/uploads/1797123538259-fbh6bsb3s3.png",
+      "available": true
+    },
+    {
+      "id": "1e020e41-36bc-452f-891a-a47ae17254c9",
+      "name": "Arróz Premiun - PERSONAL",
+      "description": "Para 1 personas. Ingredientes: Pollo, Pernil de Cerdo, Costilla ahumada, Chicharrón, Chorizo de Ternera, Plátano maduro, Maicitos",
+      "price": 20000,
+      "categoryId": "db97434d-9e15-48fd-864b-27bf6ba345e7",
+      "categoryName": "Arróz Premiun",
+      "imageUrl": "./assets/uploads/1797123545490-2ycmdmj4fsn.png",
+      "available": true
+    },
+    {
+      "id": "8df79ba8-5f78-4240-b418-2849e67b720d",
+      "name": "Arróz Premiun - SUPER FAMILIAR",
+      "description": "Para 7 personas. Ingredientes: Pollo, Pernil de Cerdo, Costilla ahumada, Chicharrón, Chorizo de Ternera, Plátano maduro, Maicitos",
+      "price": 70000,
+      "categoryId": "db97434d-9e15-48fd-864b-27bf6ba345e7",
+      "categoryName": "Arróz Premiun",
+      "imageUrl": "./assets/uploads/1797123551955-4ive4xit8zn.png",
+      "available": true
+    },
+    {
+      "id": "f8b22b82-dd44-49e6-a296-45f4a5a15a43",
+      "name": "Arróz Premiun - TRIO",
+      "description": "Para 3 personas. Ingredientes: Pollo, Pernil de Cerdo, Costilla ahumada, Chicharrón, Chorizo de Ternera, Plátano maduro, Maicitos",
+      "price": 50000,
+      "categoryId": "db97434d-9e15-48fd-864b-27bf6ba345e7",
+      "categoryName": "Arróz Premiun",
+      "imageUrl": "./assets/uploads/1797123626153-t85wrlki0rf.png",
+      "available": true
+    },
+    {
+      "id": "f8a43d4f-708c-416e-8216-3a607591da3a",
+      "name": "Arróz Ranchero - DUO",
+      "description": "Para 2 personas. Ingredientes: Cerdo, Costilla, Pollo, Chorizo, Maicitos",
+      "price": 30000,
+      "categoryId": "c95ca960-965c-44bd-9e71-1dac2346e3a3",
+      "categoryName": "Arróz Ranchero",
+      "imageUrl": "./assets/uploads/1797123921634-x5rxs2g04md.png",
+      "available": true
+    },
+    {
+      "id": "74e6c309-9747-4be6-93ad-f1fe46aa6255",
+      "name": "Arróz Ranchero - EXPRESS",
+      "description": "Para 1 personas. Ingredientes: Cerdo, Costilla, Pollo, Chorizo, Maicitos",
+      "price": 9000,
+      "categoryId": "c95ca960-965c-44bd-9e71-1dac2346e3a3",
+      "categoryName": "Arróz Ranchero",
+      "imageUrl": "./assets/uploads/1797123928472-xfavghztj9.png",
+      "available": true
+    },
+    {
+      "id": "7e4d7b56-ecae-49a7-9a63-5d1ffc855f2e",
+      "name": "Arróz Ranchero - FAMILIAR",
+      "description": "Para 5 personas. Ingredientes: Cerdo, Costilla, Pollo, Chorizo, Maicitos",
+      "price": 60000,
+      "categoryId": "c95ca960-965c-44bd-9e71-1dac2346e3a3",
+      "categoryName": "Arróz Ranchero",
+      "imageUrl": "./assets/uploads/1797123935608-jlps9xcf14.png",
+      "available": true
+    },
+    {
+      "id": "f49cb9b3-d802-4c6b-ba79-b4e99e9dfb5f",
+      "name": "Arróz Ranchero - MEGA PAISA",
+      "description": "Para 10 personas. Ingredientes: Cerdo, Costilla, Pollo, Chorizo, Maicitos",
+      "price": 86000,
+      "categoryId": "c95ca960-965c-44bd-9e71-1dac2346e3a3",
+      "categoryName": "Arróz Ranchero",
+      "imageUrl": "./assets/uploads/1797123942537-16yhvo52cen.png",
+      "available": true
+    },
+    {
+      "id": "1323a19e-d3b7-411f-a51c-d90b3d6e310f",
+      "name": "Arróz Ranchero - PERSONAL",
+      "description": "Para 1 personas. Ingredientes: Cerdo, Costilla, Pollo, Chorizo, Maicitos",
+      "price": 18000,
+      "categoryId": "c95ca960-965c-44bd-9e71-1dac2346e3a3",
+      "categoryName": "Arróz Ranchero",
+      "imageUrl": "./assets/uploads/1797123950048-01bv8v3yk10v.png",
+      "available": true
+    },
+    {
+      "id": "a4dec418-b9b2-44a2-b3ec-0ce11596a703",
+      "name": "Arróz Ranchero - SUPER FAMILIAR",
+      "description": "Para 7 personas. Ingredientes: Cerdo, Costilla, Pollo, Chorizo, Maicitos",
+      "price": 66000,
+      "categoryId": "c95ca960-965c-44bd-9e71-1dac2346e3a3",
+      "categoryName": "Arróz Ranchero",
+      "imageUrl": "./assets/uploads/1797123956599-lpetq56rkad.png",
+      "available": true
+    },
+    {
+      "id": "1aa6c176-0a13-4558-917f-e2780efbb3ed",
+      "name": "Arróz Ranchero - TRIO",
+      "description": "Para 3 personas. Ingredientes: Cerdo, Costilla, Pollo, Chorizo, Maicitos",
+      "price": 45000,
+      "categoryId": "c95ca960-965c-44bd-9e71-1dac2346e3a3",
+      "categoryName": "Arróz Ranchero",
+      "imageUrl": "./assets/uploads/1797123961819-gc2nznvnasa.png",
+      "available": true
+    },
+    {
+      "id": "0569a844-ccb0-4801-8516-773a1bc5e830",
+      "name": "Arróz Tradicional - DUO",
+      "description": "Para 2 personas. Ingredientes: Pollo, Camarón y Verduras",
+      "price": 32000,
+      "categoryId": "3d67c3a8-b72c-476e-8ac3-75fdf93abc12",
+      "categoryName": "Arróz Tradicional",
+      "imageUrl": "./assets/uploads/1797124561216-h0gop1sf1km.png",
+      "available": true
+    },
+    {
+      "id": "8eecd10e-3334-4dba-88e7-1829b865c667",
+      "name": "Arróz Tradicional - FAMILIAR",
+      "description": "Para 5 personas. Ingredientes: Pollo, Camarón y Verduras",
+      "price": 63000,
+      "categoryId": "3d67c3a8-b72c-476e-8ac3-75fdf93abc12",
+      "categoryName": "Arróz Tradicional",
+      "imageUrl": "./assets/uploads/1797124568666-u0bni01m59.png",
+      "available": true
+    },
+    {
+      "id": "0fbd2839-7de0-4ee9-b1dd-edcda7380e69",
+      "name": "Arróz Tradicional - PERSONAL",
+      "description": "Para 1 personas. Ingredientes: Pollo, Camarón y Verduras",
+      "price": 18000,
+      "categoryId": "3d67c3a8-b72c-476e-8ac3-75fdf93abc12",
+      "categoryName": "Arróz Tradicional",
+      "imageUrl": "./assets/uploads/1797124575414-4nivzh1jk5k.png",
+      "available": true
+    },
+    {
+      "id": "d55bfa7d-9c89-47a0-a410-7fa2fa010ac4",
+      "name": "Arróz Tradicional - SUPER FAMILIAR",
+      "description": "Para 7 personas. Ingredientes: Pollo, Camarón y Verduras",
+      "price": 70000,
+      "categoryId": "3d67c3a8-b72c-476e-8ac3-75fdf93abc12",
+      "categoryName": "Arróz Tradicional",
+      "imageUrl": "./assets/uploads/1797124588863-2kkswxqh43i.png",
+      "available": true
+    },
+    {
+      "id": "8017dc0d-6b47-4c4b-a6fb-6fc6a5f16a4b",
+      "name": "Arróz Tradicional - TRIO",
+      "description": "Para 3 personas. Ingredientes: Pollo, Camarón y Verduras",
+      "price": 45000,
+      "categoryId": "3d67c3a8-b72c-476e-8ac3-75fdf93abc12",
+      "categoryName": "Arróz Tradicional",
+      "imageUrl": "./assets/uploads/1797124593850-xc0w5kkaho.png",
+      "available": true
+    },
+    {
+      "id": "19b75d75-96d2-4bea-90d9-d0653d5180e3",
+      "name": "Cerveza Andina",
+      "description": "Cerveza en lata",
+      "price": 5000,
+      "categoryId": "a1fd954e-a1d8-453b-8c9a-14d07ce23828",
+      "categoryName": "Cervezas",
+      "imageUrl": "./assets/uploads/1797124039964-dkpr0ntzhf9.jpg",
+      "available": true
+    },
+    {
+      "id": "afd6acd5-4bad-4303-9a5e-6eef13220b0b",
+      "name": "Cerveza Tecate",
+      "description": "Cerveza en Lata Tecate",
+      "price": 4000,
+      "categoryId": "a1fd954e-a1d8-453b-8c9a-14d07ce23828",
+      "categoryName": "Cervezas",
+      "imageUrl": "./assets/uploads/1797124032360-64k9ra9n7gr.jpg",
+      "available": true
+    },
+    {
+      "id": "9fa2c8b4-8c6f-4acf-901b-7e735067c0ed",
+      "name": "Combo Duo",
+      "description": "Arroz, porción de papas y gaseosa 250",
+      "price": 15000,
+      "categoryId": "1042206c-f8e6-4458-9367-feee61dad8d9",
+      "categoryName": "Combos",
+      "imageUrl": "./assets/uploads/1797645058614-zz6n9jybai9.jpeg",
+      "available": true
+    },
+    {
+      "id": "444d1f0f-fd97-484d-b786-34d7d51e152c",
+      "name": "Combo Duo Express Promo",
+      "description": "",
+      "price": 25000,
+      "categoryId": "1042206c-f8e6-4458-9367-feee61dad8d9",
+      "categoryName": "Combos",
+      "imageUrl": "./assets/uploads/1797882283104-jtia16gk2n.webp",
+      "available": true
+    },
+    {
+      "id": "9085f6ed-dc7f-4be3-b62f-03cd170094d6",
+      "name": "Combo Express",
+      "description": "Porción Express + Gaseosa 250ml + Porción de Papas",
+      "price": 15000,
+      "categoryId": "47038e25-9c1d-46dc-82f0-e18319fa4693",
+      "categoryName": "Arróz Paisa",
+      "imageUrl": "./assets/uploads/1797981765382-1r5qfkqt96d.jpg",
+      "available": true
+    },
+    {
+      "id": "3464f48b-f2a8-4bf1-ba61-68b517e78b2a",
+      "name": "Gaseosa 1.5",
+      "description": "",
+      "price": 8000,
+      "categoryId": "0514aac8-f651-44f4-a3aa-875f45c58e45",
+      "categoryName": "Gaseosas",
+      "imageUrl": "./assets/uploads/1791679082591-ej027uh0kwi.png",
+      "available": true
+    },
+    {
+      "id": "b2c81917-6c58-4c27-a447-7b3a16ba1227",
+      "name": "Gaseosa Postobón 1.25",
+      "description": "Gaseosa Postobón 1.25",
+      "price": 5000,
+      "categoryId": "0514aac8-f651-44f4-a3aa-875f45c58e45",
+      "categoryName": "Gaseosas",
+      "imageUrl": "./assets/uploads/1791678713155-qaj84b1lle.png",
+      "available": true
+    },
+    {
+      "id": "e3367f73-53df-41d3-960f-84214643b343",
+      "name": "Gaseosas Postobón 250 ml",
+      "description": "Gaseosas Postobón Gaseosas Postobón 250",
+      "price": 2000,
+      "categoryId": "0514aac8-f651-44f4-a3aa-875f45c58e45",
+      "categoryName": "Gaseosas",
+      "imageUrl": "./assets/uploads/1791678588401-wqhaqst8dp.png",
+      "available": true
+    },
+    {
+      "id": "b0386cf4-3f3a-4dda-8f95-40e58df9368c",
+      "name": "Hamburguesa Especial",
+      "description": "",
+      "price": 25900,
+      "categoryId": "35c59923-ab86-4773-9af7-afe4a17ffe48",
+      "categoryName": "Comidas Rápidas",
+      "imageUrl": "./assets/uploads/1797810741038-ziaeypllz4n.webp",
+      "available": true
+    },
+    {
+      "id": "243d9e7e-6232-4f81-bb5d-69428f907f92",
+      "name": "Hamburguesa Sencilla",
+      "description": "No trae chuleta de Cerdo Ahumada",
+      "price": 20900,
+      "categoryId": "35c59923-ab86-4773-9af7-afe4a17ffe48",
+      "categoryName": "Comidas Rápidas",
+      "imageUrl": "./assets/uploads/1797810763415-elqaae494ov.webp",
+      "available": true
+    },
+    {
+      "id": "ca061678-fff2-4e82-b21d-bedd3d0063c6",
+      "name": "Hit",
+      "description": "Hit 500",
+      "price": 4000,
+      "categoryId": "0514aac8-f651-44f4-a3aa-875f45c58e45",
+      "categoryName": "Gaseosas",
+      "imageUrl": "./assets/uploads/1791678528341-48kvsvk9rlx.png",
+      "available": true
+    },
+    {
+      "id": "166ec16d-d2dc-4af3-9db9-51ab060eff08",
+      "name": "Mr. Tea",
+      "description": "Mr. Tea 500",
+      "price": 4000,
+      "categoryId": "0514aac8-f651-44f4-a3aa-875f45c58e45",
+      "categoryName": "Gaseosas",
+      "imageUrl": "./assets/uploads/1791678778830-ushr0v3w3qj.png",
+      "available": true
+    },
+    {
+      "id": "ee19f906-23f4-4dab-8394-b046f9ba58a2",
+      "name": "Pepsi 1.75ml",
+      "description": "",
+      "price": 6000,
+      "categoryId": "0514aac8-f651-44f4-a3aa-875f45c58e45",
+      "categoryName": "Gaseosas",
+      "imageUrl": "",
+      "available": true
+    },
+    {
+      "id": "4c6d5f39-d6ff-416a-a0ae-76bbac97d410",
+      "name": "Promo Escolar",
+      "description": "100gr de papa, hamburguesa sencilla y gaseosa",
+      "price": 12000,
+      "categoryId": "35c59923-ab86-4773-9af7-afe4a17ffe48",
+      "categoryName": "Comidas Rápidas",
+      "imageUrl": "./assets/uploads/1797810773666-w78g6p2t56b.webp",
+      "available": true
+    },
+    {
+      "id": "bd265d15-61d5-4951-af3c-c8929e1ee86a",
+      "name": "salchipapas ",
+      "description": "",
+      "price": 15000,
+      "categoryId": "35c59923-ab86-4773-9af7-afe4a17ffe48",
+      "categoryName": "Comidas Rápidas",
+      "imageUrl": "./assets/uploads/1797810726007-ws18aco3xjn.webp",
+      "available": true
+    },
+    {
+      "id": "2b85cd6a-0e85-4719-9916-89359adbd835",
+      "name": "Speed",
+      "description": "Bebida energizante Speed 250ml",
+      "price": 2500,
+      "categoryId": "0514aac8-f651-44f4-a3aa-875f45c58e45",
+      "categoryName": "Gaseosas",
+      "imageUrl": "./assets/uploads/1791678983388-0dxkmai5qoke.png",
+      "available": true
+    }
+  ]
+}
