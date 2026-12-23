@@ -194,9 +194,27 @@
           <span class="featured-eyebrow"><i class="fas fa-fire-alt"></i> SELECCIÓN DEL CHEF</span>
           <h2>Favoritos con <span class="gold-text">Foto Real</span></h2>
         </div>
-        <a href="#carta" class="featured-see-all">Ver toda la carta <i class="fas fa-arrow-down"></i></a>
+        <div class="featured-head-actions">
+          <div class="featured-nav-btns">
+            <button type="button" id="featured-prev" class="featured-arrow-btn" title="Anterior" aria-label="Favorito anterior">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button type="button" id="featured-next" class="featured-arrow-btn" title="Siguiente" aria-label="Siguiente favorito">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+          <a href="#carta" class="featured-see-all">Ver toda la carta <i class="fas fa-arrow-down"></i></a>
+        </div>
       </div>
-      <div id="featured-rail" class="featured-rail"></div>
+      <div class="featured-carousel">
+        <button type="button" id="featured-side-prev" class="featured-side-arrow prev" title="Anterior" aria-label="Desplazar a la izquierda">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <div id="featured-rail" class="featured-rail"></div>
+        <button type="button" id="featured-side-next" class="featured-side-arrow next" title="Siguiente" aria-label="Desplazar a la derecha">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
     </div>
   </section>
 

@@ -62,6 +62,12 @@
 
   const featuredSectionEl = document.getElementById('destacados');
   const featuredRailEl = document.getElementById('featured-rail');
+  const featuredPrevEl = document.getElementById('featured-prev');
+  const featuredNextEl = document.getElementById('featured-next');
+  const featuredSidePrevEl = document.getElementById('featured-side-prev');
+  const featuredSideNextEl = document.getElementById('featured-side-next');
+  let featuredAutoTimer = null;
+  let featuredPaused = false;
 
   const footerDeliveryNoteEl = document.getElementById('footer-delivery-note');
   const footerYearEl = document.getElementById('footer-year');
@@ -335,6 +341,62 @@
         if (prod) openProductModal(prod);
       });
     });
+
+    startFeaturedAutoScroll();
+  }
+
+  function scrollFeatured(direction) {
+    if (!featuredRailEl) return;
+    const step = Math.max(260, Math.min(520, Math.floor(featuredRailEl.clientWidth * 0.75)));
+    const maxScroll = featuredRailEl.scrollWidth - featuredRailEl.clientWidth;
+    if (maxScroll <= 0) return;
+
+    if (direction > 0) {
+      if (featuredRailEl.scrollLeft + step >= maxScroll - 8) {
+        // Si ya está al final, volver suavemente al inicio
+        if (featuredRailEl.scrollLeft >= maxScroll - 12) {
+          featuredRailEl.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          featuredRailEl.scrollTo({ left: maxScroll, behavior: 'smooth' });
+        }
+      } else {
+        featuredRailEl.scrollBy({ left: step, behavior: 'smooth' });
+      }
+    } else {
+      if (featuredRailEl.scrollLeft <= 12) {
+        featuredRailEl.scrollTo({ left: maxScroll, behavior: 'smooth' });
+      } else {
+        featuredRailEl.scrollBy({ left: -step, behavior: 'smooth' });
+      }
+    }
+  }
+
+  function startFeaturedAutoScroll() {
+    clearInterval(featuredAutoTimer);
+    if (!featuredRailEl) return;
+
+    featuredAutoTimer = setInterval(() => {
+      if (!featuredPaused) {
+        scrollFeatured(1);
+      }
+    }, 3400);
+
+    if (!featuredRailEl.dataset.carouselBound) {
+      featuredRailEl.dataset.carouselBound = '1';
+      featuredRailEl.addEventListener('mouseenter', () => { featuredPaused = true; });
+      featuredRailEl.addEventListener('mouseleave', () => { featuredPaused = false; });
+      featuredRailEl.addEventListener('touchstart', () => { featuredPaused = true; }, { passive: true });
+      featuredRailEl.addEventListener('touchend', () => {
+        setTimeout(() => { featuredPaused = false; }, 2000);
+      }, { passive: true });
+
+      [featuredPrevEl, featuredSidePrevEl].forEach(btn => {
+        if (btn) btn.addEventListener('click', () => scrollFeatured(-1));
+      });
+      [featuredNextEl, featuredSideNextEl].forEach(btn => {
+        if (btn) btn.addEventListener('click', () => scrollFeatured(1));
+      });
+    }
   }
 
   function renderPromotions() {
