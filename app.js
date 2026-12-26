@@ -194,33 +194,51 @@
     const field = document.getElementById('sede-field');
     const select = document.getElementById('cust-sede');
     const meta = document.getElementById('sede-meta');
-    if (!field || !select) return;
+    const headerWrap = document.getElementById('header-sede-wrap');
+    const headerSelect = document.getElementById('header-sede-select');
 
     const sedes = getAvailableSedes();
     if (sedes.length <= 1) {
-      field.classList.add('hidden');
+      if (field) field.classList.add('hidden');
+      if (headerWrap) headerWrap.classList.add('hidden');
       return;
     }
 
     const active = getSelectedSede();
-    select.innerHTML = sedes
+    const optionsHtml = sedes
       .map(s => `<option value="${s.id}" ${active && active.id === s.id ? 'selected' : ''}>${s.nombre}${s.esPrincipal ? ' (Principal)' : ''}</option>`)
       .join('');
-    if (meta) {
-      meta.textContent = active && active.direccion ? `📍 ${active.direccion}` : `WhatsApp directo: ${getWaNumber()}`;
-    }
-    field.classList.remove('hidden');
+    const shortOptionsHtml = sedes
+      .map(s => `<option value="${s.id}" ${active && active.id === s.id ? 'selected' : ''}>${s.nombre}</option>`)
+      .join('');
 
-    select.onchange = () => {
-      selectedSedeId = select.value;
+    const applySelection = (nextId) => {
+      selectedSedeId = nextId;
       try { localStorage.setItem('apc_web_sede', selectedSedeId); } catch {}
       const updated = getSelectedSede();
+      if (select && select.value !== nextId) select.value = nextId;
+      if (headerSelect && headerSelect.value !== nextId) headerSelect.value = nextId;
       if (meta) {
         meta.textContent = updated && updated.direccion ? `📍 ${updated.direccion}` : `WhatsApp directo: ${getWaNumber()}`;
       }
       updateStaticWaLinks();
       showToast(`📍 Sede seleccionada: ${updated ? updated.nombre : 'Principal'}`);
     };
+
+    if (field && select) {
+      select.innerHTML = optionsHtml;
+      if (meta) {
+        meta.textContent = active && active.direccion ? `📍 ${active.direccion}` : `WhatsApp directo: ${getWaNumber()}`;
+      }
+      field.classList.remove('hidden');
+      select.onchange = () => applySelection(select.value);
+    }
+
+    if (headerWrap && headerSelect) {
+      headerSelect.innerHTML = shortOptionsHtml;
+      headerWrap.classList.remove('hidden');
+      headerSelect.onchange = () => applySelection(headerSelect.value);
+    }
   }
 
   function buildWaLink(text) {

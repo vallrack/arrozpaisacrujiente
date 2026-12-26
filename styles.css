@@ -2890,3 +2890,60 @@ body {
   color: #7a6958;
   font-weight: 600;
 }
+
+/* Selector de Sede en el Encabezado (Desktop + Móvil) */
+.header-sede-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #fff3e8;
+  border: 1.5px solid #f0cba9;
+  border-radius: 999px;
+  padding: 0.38rem 0.78rem;
+  color: #c05a22;
+  font-size: 0.84rem;
+  font-weight: 700;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  max-width: 190px;
+}
+
+.header-sede-wrap:hover,
+.header-sede-wrap:focus-within {
+  border-color: #c05a22;
+  box-shadow: 0 2px 10px rgba(192, 90, 34, 0.16);
+}
+
+.header-sede-wrap.hidden {
+  display: none !important;
+}
+
+.header-sede-select {
+  border: none;
+  background: transparent;
+  color: #2a2118;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+  padding-right: 0.2rem;
+  max-width: 145px;
+}
+
+@media (max-width: 768px) {
+  .topbar-inner {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .header-sede-wrap {
+    padding: 0.32rem 0.62rem;
+    font-size: 0.76rem;
+    max-width: 145px;
+  }
+
+  .header-sede-select {
+    font-size: 0.76rem;
+    max-width: 108px;
+  }
+}
