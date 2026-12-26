@@ -6,13 +6,13 @@
     "currency": "COP",
     "deliveryNote": "El costo del domicilio se confirma según tu sector al recibir el pedido."
   },
-  "updatedAt": "2026-12-26T19:03:42.042Z",
+  "updatedAt": "2026-12-26T23:44:33.839Z",
   "isDemo": false,
   "sedes": [
     {
       "id": "76b3c721-2e38-46a2-8810-4f0bff420944",
       "codigo": "PRINCIPAL",
-      "nombre": "Sede Principal",
+      "nombre": "Sede Picacho",
       "direccion": "",
       "telefono": "3009982777",
       "whatsapp": "573009982777",
@@ -29,6 +29,13 @@
     }
   ],
   "promotions": [
+    {
+      "id": "d27836d7-873c-4b7b-b733-3d00416f1d47",
+      "nombre": "Combo Dúo Express",
+      "descripcion": "Dos Combo Dúo Express ",
+      "badge": "Precio $25.000",
+      "codigoCupon": null
+    },
     {
       "id": "c5b21283-3833-4971-923f-c3a505c674ae",
       "nombre": "Descuento Promocional 2000",
@@ -103,7 +110,7 @@
     {
       "id": "0bf955d0-9456-4d64-92f3-e790ab9274c8",
       "name": "Arróz Paisa - DUO",
-      "description": "Para 2 personas. Ingredientes: Pollo, Cerdo, Chicharrón, Plátano maduro, Maicitos",
+      "description": "Para 2 personas. Ingredientes: Pollo, Cerdo, Chicharrón, Plátano maduro, Maicitos, (Solo si se pide desde la página Web GASEOSA INCLUÍDA)",
       "price": 30000,
       "categoryId": "47038e25-9c1d-46dc-82f0-e18319fa4693",
       "categoryName": "Arróz Paisa",
@@ -113,7 +120,7 @@
     {
       "id": "d2edb150-b869-4f93-ac3f-d6d540183321",
       "name": "Arróz Paisa - EXPRESS",
-      "description": "Para 1 personas. Ingredientes: Pollo, Cerdo, Chicharrón, Plátano maduro, Maicitos",
+      "description": "Para 1 personas. Ingredientes: Pollo, Cerdo, Chicharrón, Plátano maduro, Maicitos,  (Solo si se pide desde la página Web GASEOSA 250ml INCLUÍDA)",
       "price": 9000,
       "categoryId": "47038e25-9c1d-46dc-82f0-e18319fa4693",
       "categoryName": "Arróz Paisa",
@@ -123,7 +130,7 @@
     {
       "id": "4f35a595-4b48-42e3-96f9-2367c18676d1",
       "name": "Arróz Paisa - FAMILIAR",
-      "description": "Para 5 personas. Ingredientes: Pollo, Cerdo, Chicharrón, Plátano maduro, Maicitos",
+      "description": "Para 5 personas. Ingredientes: Pollo, Cerdo, Chicharrón, Plátano maduro, Maicitos,  (Solo si se pide desde la página Web GASEOSA 1.5 Litros INCLUÍDA)",
       "price": 50000,
       "categoryId": "47038e25-9c1d-46dc-82f0-e18319fa4693",
       "categoryName": "Arróz Paisa",
@@ -133,7 +140,7 @@
     {
       "id": "9f4d01f1-9904-4b79-811e-1e7d06a98cf3",
       "name": "Arróz Paisa - MEGA PAISA",
-      "description": "Para 10 personas. Ingredientes: Pollo, Cerdo, Chicharrón, Plátano maduro, Maicitos",
+      "description": "Para 10 personas. Ingredientes: Pollo, Cerdo, Chicharrón, Plátano maduro, Maicitos,  (Solo si se pide desde la página Web GASEOSA INCLUÍDA)",
       "price": 85000,
       "categoryId": "47038e25-9c1d-46dc-82f0-e18319fa4693",
       "categoryName": "Arróz Paisa",
@@ -143,7 +150,7 @@
     {
       "id": "23d5b441-97aa-43b1-bb86-5491b9fefc7f",
       "name": "Arróz Paisa - PERSONAL",
-      "description": "Para 1 personas. Ingredientes: Pollo, Cerdo, Chicharrón, Plátano maduro, Maicitos",
+      "description": "Para 1 personas. Ingredientes: Pollo, Cerdo, Chicharrón, Plátano maduro, Maicitos,  (Solo si se pide desde la página Web GASEOSA 1.5Litros INCLUÍDA)",
       "price": 17000,
       "categoryId": "47038e25-9c1d-46dc-82f0-e18319fa4693",
       "categoryName": "Arróz Paisa",
