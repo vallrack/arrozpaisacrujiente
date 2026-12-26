@@ -152,11 +152,11 @@
 
   function getCategoryEmoji(catName) {
     const c = (catName || '').toLowerCase();
-    if (c.includes('cerveza')) return '🍺';
-    if (c.includes('gaseosa') || c.includes('bebida') || c.includes('jugo')) return '🥤';
-    if (c.includes('rápida') || c.includes('rapida') || c.includes('hamburg') || c.includes('salchi')) return '🍔';
-    if (c.includes('fuerte') || c.includes('carne') || c.includes('pollo')) return '🍽️';
-    return '🍚';
+    if (c.includes('cerveza')) return '<i class="fas fa-beer-mug-empty" aria-hidden="true"></i>';
+    if (c.includes('gaseosa') || c.includes('bebida') || c.includes('jugo')) return '<i class="fas fa-bottle-water" aria-hidden="true"></i>';
+    if (c.includes('rápida') || c.includes('rapida') || c.includes('hamburg') || c.includes('salchi')) return '<i class="fas fa-burger" aria-hidden="true"></i>';
+    if (c.includes('fuerte') || c.includes('carne') || c.includes('pollo')) return '<i class="fas fa-utensils" aria-hidden="true"></i>';
+    return '<i class="fas fa-bowl-rice" aria-hidden="true"></i>';
   }
 
   function getAvailableSedes() {
@@ -219,16 +219,16 @@
       if (select && select.value !== nextId) select.value = nextId;
       if (headerSelect && headerSelect.value !== nextId) headerSelect.value = nextId;
       if (meta) {
-        meta.textContent = updated && updated.direccion ? `📍 ${updated.direccion}` : `WhatsApp directo: ${getWaNumber()}`;
+        meta.textContent = updated && updated.direccion ? updated.direccion : `WhatsApp directo: ${getWaNumber()}`;
       }
       updateStaticWaLinks();
-      showToast(`📍 Sede seleccionada: ${updated ? updated.nombre : 'Principal'}`);
+      showToast(`Sede seleccionada: ${updated ? updated.nombre : 'Principal'}`);
     };
 
     if (field && select) {
       select.innerHTML = optionsHtml;
       if (meta) {
-        meta.textContent = active && active.direccion ? `📍 ${active.direccion}` : `WhatsApp directo: ${getWaNumber()}`;
+        meta.textContent = active && active.direccion ? active.direccion : `WhatsApp directo: ${getWaNumber()}`;
       }
       field.classList.remove('hidden');
       select.onchange = () => applySelection(select.value);
@@ -294,7 +294,7 @@
     const rect = sourceEl.getBoundingClientRect();
     const badge = document.createElement('div');
     badge.className = 'fly-badge';
-    badge.textContent = `+${count} 🍚`;
+    badge.textContent = `+${count}`;
     badge.style.left = `${rect.left + rect.width / 2}px`;
     badge.style.top = `${rect.top}px`;
     document.body.appendChild(badge);
@@ -550,7 +550,7 @@
     renderCart();
     bounceCartUI();
     if (sourceEl) spawnFlyBadge(sourceEl, count);
-    showToast(`✅ ${count > 1 ? count + 'x ' : ''}${product.name} agregado`);
+    showToast(`${count > 1 ? count + 'x ' : ''}${product.name} agregado al pedido`);
   }
 
   function updateCartQty(productId, delta, sourceEl = null) {
@@ -752,7 +752,7 @@
     if (pageList.length === 0) {
       productsGridEl.innerHTML = `
         <div class="loading-box">
-          <div style="font-size:2.4rem;margin-bottom:8px;">🍽️</div>
+          <div style="font-size:2rem;margin-bottom:8px;color:#b8a894;"><i class="fas fa-utensils"></i></div>
           <p>No encontramos platos que coincidan con tu búsqueda.</p>
         </div>
       `;
@@ -770,7 +770,7 @@
       const cardAnimStyle = animateCards ? `animation-delay:${delayMs}ms` : 'opacity:1;animation:none';
 
       const imgHtml = hasPhoto
-        ? `<img src="${escapeHtml(prod.imageUrl)}" alt="${escapeHtml(prod.name)}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'product-placeholder\\'>${emoji}<span>${escapeHtml(prod.categoryName || 'Carta')}</span></div>'" />`
+        ? `<img src="${escapeHtml(prod.imageUrl)}" alt="${escapeHtml(prod.name)}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'product-placeholder\\'><i class=\\'fas fa-bowl-rice\\'></i><span>${escapeHtml(prod.categoryName || 'Carta')}</span></div>'" />`
         : `<div class="product-placeholder">${emoji}<span>${escapeHtml(prod.categoryName || 'Carta')}</span></div>`;
 
       const actionHtml = !isAvailable
@@ -794,7 +794,7 @@
           <div class="product-img-wrap" data-quickview="${escapeHtml(prod.id)}">
             ${imgHtml}
             <span class="product-cat-badge">${escapeHtml(prod.categoryName || 'Carta')}</span>
-            ${!isAvailable ? '<span class="sold-out-badge">🚫 AGOTADO</span>' : ''}
+            ${!isAvailable ? '<span class="sold-out-badge">AGOTADO</span>' : ''}
             <span class="product-price-pill">${formatCOP(prod.price)}</span>
             <span class="product-zoom-hint"><i class="fas fa-expand-alt"></i></span>
           </div>
@@ -1072,24 +1072,24 @@
     const sedes = getAvailableSedes();
 
     const lines = [
-      '🛒 *PEDIDO WEB - ARROZ PAISA CRUJIENTE*',
+      '*PEDIDO WEB - ARROZ PAISA CRUJIENTE*',
       '',
-      ...(sedes.length > 1 && activeSede ? [`🏪 *Sede:* ${activeSede.nombre}`] : []),
-      `👤 *Cliente:* ${name}`,
-      `📍 *Modalidad:* ${modality}`,
-      ...(modality === 'Domicilio' ? [`🏠 *Dirección:* ${addressLabel}`] : []),
-      ...(modality === 'Domicilio' && mapsUrl ? [`🗺️ *Ubicación GPS:* ${mapsUrl}`] : []),
-      `💳 *Pago:* ${payment}`,
+      ...(sedes.length > 1 && activeSede ? [`*Sede:* ${activeSede.nombre}`] : []),
+      `*Cliente:* ${name}`,
+      `*Modalidad:* ${modality}`,
+      ...(modality === 'Domicilio' ? [`*Dirección:* ${addressLabel}`] : []),
+      ...(modality === 'Domicilio' && mapsUrl ? [`*Ubicación GPS:* ${mapsUrl}`] : []),
+      `*Pago:* ${payment}`,
       '',
-      '📋 *Productos:*',
+      '*Productos:*',
       itemsLines,
-      ...(notes ? ['', `📝 *Notas:* ${notes}`] : []),
+      ...(notes ? ['', `*Notas:* ${notes}`] : []),
       '',
-      `💰 *Subtotal productos:* ${formatCOP(subtotal)}`
+      `*Subtotal productos:* ${formatCOP(subtotal)}`
     ];
 
     if (modality === 'Domicilio') {
-      lines.push('🛵 _Quedo atento al costo del domicilio y confirmación._');
+      lines.push('_Quedo atento al costo del domicilio y confirmación._');
     }
 
     const url = buildWaLink(lines.join('\n'));
@@ -1225,7 +1225,7 @@
           if (gpsBadgeEl) gpsBadgeEl.classList.remove('hidden');
           gpsBtnEl.disabled = false;
           gpsBtnEl.innerHTML = '<i class="fas fa-check"></i> GPS listo';
-          showToast('📍 Ubicación GPS adjuntada');
+          showToast('Ubicación GPS adjuntada al pedido');
         },
         () => {
           gpsBtnEl.disabled = false;

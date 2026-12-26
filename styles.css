@@ -2931,19 +2931,134 @@ body {
 }
 
 @media (max-width: 768px) {
+  body {
+    overflow-x: clip;
+  }
+
+  .topbar {
+    background: rgba(255, 253, 251, 0.98) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid #e8e1d5;
+    box-shadow: 0 4px 16px rgba(42, 33, 24, 0.06);
+  }
+
   .topbar-inner {
-    flex-wrap: wrap;
-    gap: 0.45rem;
+    height: auto !important;
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    padding: 0.55rem 0 0.65rem;
+  }
+
+  .brand {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .brand-logo-ring,
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+  }
+
+  .brand-name {
+    font-size: 1rem;
+    line-height: 1.15;
+  }
+
+  .brand-sub {
+    font-size: 0.72rem;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
   }
 
   .header-sede-wrap {
-    padding: 0.32rem 0.62rem;
-    font-size: 0.76rem;
-    max-width: 145px;
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+    height: 40px;
+    padding: 0 0.85rem;
+    font-size: 0.84rem;
+    background: #fff3e8;
+    border-color: #ebc39e;
   }
 
   .header-sede-select {
-    font-size: 0.76rem;
-    max-width: 108px;
+    width: 100%;
+    max-width: none;
+    font-size: 0.84rem;
+  }
+
+  .topbar-actions .btn-wa-outline {
+    width: 40px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ecfdf3 !important;
+    border: 1.5px solid #86efac !important;
+  }
+
+  .topbar-actions .btn-wa-outline span {
+    display: none !important;
+  }
+
+  .topbar-actions .btn-cart {
+    height: 40px !important;
+    padding: 0 0.9rem !important;
+    flex-shrink: 0;
+    border-radius: 999px !important;
+  }
+
+  /* Ocultar scrollbar grueso en las pestañas de categorías */
+  .category-tabs {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 4px;
+  }
+
+  .category-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Barra de herramientas del catálogo limpia */
+  .catalog-toolbar {
+    padding: 0.75rem 0.85rem !important;
+    gap: 0.6rem !important;
+    border-radius: 14px !important;
+  }
+
+  /* Botones flotantes más discretos para no tapar títulos ni descripciones */
+  .floating-wa-btn {
+    width: 52px;
+    height: 52px;
+    font-size: 1.65rem;
+    right: 14px;
+    bottom: 16px;
+  }
+
+  .scroll-top-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 0.88rem;
+    left: 14px;
+    bottom: 22px;
+    background: rgba(255, 253, 251, 0.96);
+    box-shadow: 0 6px 18px rgba(42, 33, 24, 0.14);
+  }
+
+  /* Espacio extra al final para que los botones flotantes nunca tapen la última tarjeta */
+  .catalog-section {
+    padding-bottom: 5.2rem;
   }
 }
