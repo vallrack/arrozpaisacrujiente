@@ -1208,31 +1208,67 @@
   if (sendWaBtnEl) sendWaBtnEl.addEventListener('click', handleSendOrder);
 
   if (gpsBtnEl) {
+    const resetGpsBtn = () => {
+      gpsBtnEl.disabled = false;
+      gpsBtnEl.innerHTML = '<i class="fas fa-location-crosshairs"></i> Usar mi GPS';
+    };
+
+    const onGpsSuccess = (pos) => {
+      gpsCoords = {
+        lat: Number(pos.coords.latitude.toFixed(6)),
+        lng: Number(pos.coords.longitude.toFixed(6))
+      };
+      if (gpsBadgeEl) gpsBadgeEl.classList.remove('hidden');
+      gpsBtnEl.disabled = false;
+      gpsBtnEl.innerHTML = '<i class="fas fa-check"></i> GPS listo';
+      hideFormError();
+      showToast('Ubicación GPS adjuntada al pedido');
+    };
+
+    const onGpsFinalError = (err) => {
+      resetGpsBtn();
+      if (err && err.code === 1) {
+        showFormError('Permiso de ubicación bloqueado. Activa "Ubicación" en el candado del navegador (o escribe tu dirección / comparte el pin por WhatsApp).');
+      } else if (err && err.code === 2) {
+        showFormError('Tu dispositivo no pudo obtener la ubicación. Verifica que el GPS esté encendido o escribe tu dirección y barrio.');
+      } else if (err && err.code === 3) {
+        showFormError('La señal GPS tardó demasiado. Escribe tu dirección y barrio o compártela luego en WhatsApp.');
+      } else {
+        showFormError('No pudimos obtener tu ubicación. Por favor escribe tu dirección y barrio.');
+      }
+    };
+
     gpsBtnEl.addEventListener('click', () => {
       if (!navigator.geolocation) {
         showFormError('Tu navegador no soporta ubicación GPS. Escribe tu dirección por favor.');
         return;
       }
+      if (!window.isSecureContext && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+        showFormError('El GPS requiere HTTPS (usa https://arrozpaisacrujiente.vercel.app) o escribe tu dirección y barrio.');
+        return;
+      }
       hideFormError();
       gpsBtnEl.disabled = true;
       gpsBtnEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Obteniendo...';
+
+      // Intento 1: Alta precisión (rápido si hay buena señal GPS)
       navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          gpsCoords = {
-            lat: Number(pos.coords.latitude.toFixed(6)),
-            lng: Number(pos.coords.longitude.toFixed(6))
-          };
-          if (gpsBadgeEl) gpsBadgeEl.classList.remove('hidden');
-          gpsBtnEl.disabled = false;
-          gpsBtnEl.innerHTML = '<i class="fas fa-check"></i> GPS listo';
-          showToast('Ubicación GPS adjuntada al pedido');
+        onGpsSuccess,
+        (err) => {
+          // Si fue permiso denegado, no reintentar
+          if (err && err.code === 1) {
+            onGpsFinalError(err);
+            return;
+          }
+          // Intento 2 automático: ubicación por Wi-Fi / red móvil (funciona bajo techo y en PC)
+          gpsBtnEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Ajustando señal...';
+          navigator.geolocation.getCurrentPosition(
+            onGpsSuccess,
+            onGpsFinalError,
+            { enableHighAccuracy: false, timeout: 15000, maximumAge: 120000 }
+          );
         },
-        () => {
-          gpsBtnEl.disabled = false;
-          gpsBtnEl.innerHTML = '<i class="fas fa-location-crosshairs"></i> Usar mi GPS';
-          showFormError('No pudimos obtener tu ubicación. Por favor escribe tu dirección y barrio.');
-        },
-        { enableHighAccuracy: true, timeout: 10000 }
+        { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
       );
     });
   }
