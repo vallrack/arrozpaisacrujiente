@@ -2861,3 +2861,32 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Selector de Sede (Multi-Sede) */
+.sede-select {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border: 1.5px solid #e4d8c8;
+  border-radius: 12px;
+  background: #fffdfb;
+  color: #2a2118;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.sede-select:focus {
+  border-color: #c05a22;
+  box-shadow: 0 0 0 3px rgba(192, 90, 34, 0.14);
+}
+
+.sede-meta {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.78rem;
+  color: #7a6958;
+  font-weight: 600;
+}

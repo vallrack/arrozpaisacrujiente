@@ -159,8 +159,68 @@
     return '🍚';
   }
 
+  function getAvailableSedes() {
+    const list = Array.isArray(menuData.sedes) ? menuData.sedes.filter(s => s && s.nombre) : [];
+    if (list.length > 0) return list;
+    return [{
+      id: 'principal',
+      codigo: 'PRINCIPAL',
+      nombre: 'Sede Principal',
+      direccion: '',
+      telefono: '',
+      whatsapp: (menuData.restaurant && menuData.restaurant.whatsapp) || '573009982777',
+      esPrincipal: true
+    }];
+  }
+
+  let selectedSedeId = '';
+  try { selectedSedeId = localStorage.getItem('apc_web_sede') || ''; } catch {}
+
+  function getSelectedSede() {
+    const sedes = getAvailableSedes();
+    if (selectedSedeId) {
+      const found = sedes.find(s => s.id === selectedSedeId || s.codigo === selectedSedeId);
+      if (found) return found;
+    }
+    return sedes.find(s => s.esPrincipal) || sedes[0];
+  }
+
   function getWaNumber() {
-    return (menuData.restaurant && menuData.restaurant.whatsapp) || '573009982777';
+    const sede = getSelectedSede();
+    return (sede && sede.whatsapp) || (menuData.restaurant && menuData.restaurant.whatsapp) || '573009982777';
+  }
+
+  function renderSedeSelector() {
+    const field = document.getElementById('sede-field');
+    const select = document.getElementById('cust-sede');
+    const meta = document.getElementById('sede-meta');
+    if (!field || !select) return;
+
+    const sedes = getAvailableSedes();
+    if (sedes.length <= 1) {
+      field.classList.add('hidden');
+      return;
+    }
+
+    const active = getSelectedSede();
+    select.innerHTML = sedes
+      .map(s => `<option value="${s.id}" ${active && active.id === s.id ? 'selected' : ''}>${s.nombre}${s.esPrincipal ? ' (Principal)' : ''}</option>`)
+      .join('');
+    if (meta) {
+      meta.textContent = active && active.direccion ? `📍 ${active.direccion}` : `WhatsApp directo: ${getWaNumber()}`;
+    }
+    field.classList.remove('hidden');
+
+    select.onchange = () => {
+      selectedSedeId = select.value;
+      try { localStorage.setItem('apc_web_sede', selectedSedeId); } catch {}
+      const updated = getSelectedSede();
+      if (meta) {
+        meta.textContent = updated && updated.direccion ? `📍 ${updated.direccion}` : `WhatsApp directo: ${getWaNumber()}`;
+      }
+      updateStaticWaLinks();
+      showToast(`📍 Sede seleccionada: ${updated ? updated.nombre : 'Principal'}`);
+    };
   }
 
   function buildWaLink(text) {
@@ -990,10 +1050,13 @@
 
     const addressLabel = address || (gpsCoords ? 'Ver ubicación GPS adjunta' : '');
     const mapsUrl = gpsCoords ? `https://maps.google.com/?q=${gpsCoords.lat},${gpsCoords.lng}` : '';
+    const activeSede = getSelectedSede();
+    const sedes = getAvailableSedes();
 
     const lines = [
       '🛒 *PEDIDO WEB - ARROZ PAISA CRUJIENTE*',
       '',
+      ...(sedes.length > 1 && activeSede ? [`🏪 *Sede:* ${activeSede.nombre}`] : []),
       `👤 *Cliente:* ${name}`,
       `📍 *Modalidad:* ${modality}`,
       ...(modality === 'Domicilio' ? [`🏠 *Dirección:* ${addressLabel}`] : []),
@@ -1262,6 +1325,7 @@
       statProductsCountEl.textContent = `+${menuData.products.length}`;
     }
 
+    renderSedeSelector();
     updateStaticWaLinks();
     startHeroSpotlight();
     renderFeaturedBand();
