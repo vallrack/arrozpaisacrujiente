@@ -173,16 +173,51 @@
     }];
   }
 
+  // Siempre inicia vacío para que el cliente elija obligatoriamente su sede
   let selectedSedeId = '';
-  try { selectedSedeId = localStorage.getItem('apc_web_sede') || ''; } catch {}
+
+  function requiresSedeSelection() {
+    return getAvailableSedes().length > 1;
+  }
 
   function getSelectedSede() {
     const sedes = getAvailableSedes();
+    if (sedes.length <= 1) return sedes[0] || null;
     if (selectedSedeId) {
       const found = sedes.find(s => s.id === selectedSedeId || s.codigo === selectedSedeId);
       if (found) return found;
     }
-    return sedes.find(s => s.esPrincipal) || sedes[0];
+    return null;
+  }
+
+  function promptSelectSede(context) {
+    const headerWrap = document.getElementById('header-sede-wrap');
+    const headerSelect = document.getElementById('header-sede-select');
+    const cartSelect = document.getElementById('cust-sede');
+    const target = context === 'cart' && cartSelect ? cartSelect : headerSelect;
+    const wrap = context === 'cart' ? cartSelect : headerWrap;
+
+    if (context === 'cart') {
+      showFormError('Por favor seleccione la sede donde desea realizar su pedido.');
+    } else {
+      showToast('Seleccione la sede antes de continuar con tu pedido');
+    }
+
+    if (wrap) {
+      wrap.classList.remove('sede-required-alert');
+      void wrap.offsetWidth;
+      wrap.classList.add('sede-required-alert');
+      setTimeout(() => wrap.classList.remove('sede-required-alert'), 1800);
+    }
+
+    if (target) {
+      if (context !== 'cart') {
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch {}
+      }
+      setTimeout(() => {
+        try { target.focus(); } catch {}
+      }, context === 'cart' ? 50 : 280);
+    }
   }
 
   function getWaNumber() {
@@ -199,37 +234,54 @@
 
     const sedes = getAvailableSedes();
     if (sedes.length <= 1) {
+      selectedSedeId = sedes[0] ? sedes[0].id : '';
       if (field) field.classList.add('hidden');
       if (headerWrap) headerWrap.classList.add('hidden');
       return;
     }
 
     const active = getSelectedSede();
-    const optionsHtml = sedes
-      .map(s => `<option value="${s.id}" ${active && active.id === s.id ? 'selected' : ''}>${s.nombre}${s.esPrincipal ? ' (Principal)' : ''}</option>`)
-      .join('');
-    const shortOptionsHtml = sedes
-      .map(s => `<option value="${s.id}" ${active && active.id === s.id ? 'selected' : ''}>${s.nombre}</option>`)
-      .join('');
+    const optionsHtml =
+      `<option value="" ${!active ? 'selected' : ''}>Seleccione la sede...</option>` +
+      sedes
+        .map(s => `<option value="${s.id}" ${active && active.id === s.id ? 'selected' : ''}>${s.nombre}${s.esPrincipal ? ' (Principal)' : ''}</option>`)
+        .join('');
+    const shortOptionsHtml =
+      `<option value="" ${!active ? 'selected' : ''}>Seleccione sede...</option>` +
+      sedes
+        .map(s => `<option value="${s.id}" ${active && active.id === s.id ? 'selected' : ''}>${s.nombre}</option>`)
+        .join('');
+
+    const updateMeta = (sedeObj) => {
+      if (!meta) return;
+      if (!sedeObj) {
+        meta.textContent = 'Obligatorio: elige la sede antes de enviar tu pedido.';
+        meta.classList.add('sede-meta-required');
+      } else {
+        meta.textContent = sedeObj.direccion ? sedeObj.direccion : `WhatsApp directo: ${getWaNumber()}`;
+        meta.classList.remove('sede-meta-required');
+      }
+    };
 
     const applySelection = (nextId) => {
       selectedSedeId = nextId;
-      try { localStorage.setItem('apc_web_sede', selectedSedeId); } catch {}
       const updated = getSelectedSede();
       if (select && select.value !== nextId) select.value = nextId;
       if (headerSelect && headerSelect.value !== nextId) headerSelect.value = nextId;
-      if (meta) {
-        meta.textContent = updated && updated.direccion ? updated.direccion : `WhatsApp directo: ${getWaNumber()}`;
-      }
+      updateMeta(updated);
+      hideFormError();
       updateStaticWaLinks();
-      showToast(`Sede seleccionada: ${updated ? updated.nombre : 'Principal'}`);
+      // Re-renderizar tarjetas y promociones para que sus enlaces de WhatsApp apunten a la sede elegida
+      renderPromotions();
+      renderProducts(false);
+      if (updated) {
+        showToast(`Sede seleccionada: ${updated.nombre}`);
+      }
     };
 
     if (field && select) {
       select.innerHTML = optionsHtml;
-      if (meta) {
-        meta.textContent = active && active.direccion ? active.direccion : `WhatsApp directo: ${getWaNumber()}`;
-      }
+      updateMeta(active);
       field.classList.remove('hidden');
       select.onchange = () => applySelection(select.value);
     }
@@ -312,11 +364,13 @@
 
   function updateStaticWaLinks() {
     const num = getWaNumber();
+    const activeSede = getSelectedSede();
+    const sedeSuffix = requiresSedeSelection() && activeSede ? ` (Sede: ${activeSede.nombre})` : '';
     const links = [
-      { id: 'header-wa-btn', text: 'Hola, quiero hacer una consulta o pedido.' },
-      { id: 'hero-wa-btn', text: 'Hola Arroz Paisa Crujiente, quiero hacer un pedido.' },
-      { id: 'footer-wa-btn', text: 'Hola, quisiera hacer una consulta o pedido.' },
-      { id: 'floating-wa-btn', text: 'Hola, quiero hacer un pedido.' }
+      { id: 'header-wa-btn', text: `Hola, quiero hacer una consulta o pedido.${sedeSuffix}` },
+      { id: 'hero-wa-btn', text: `Hola Arroz Paisa Crujiente, quiero hacer un pedido.${sedeSuffix}` },
+      { id: 'footer-wa-btn', text: `Hola, quisiera hacer una consulta o pedido.${sedeSuffix}` },
+      { id: 'floating-wa-btn', text: `Hola, quiero hacer un pedido.${sedeSuffix}` }
     ];
     links.forEach(item => {
       const el = document.getElementById(item.id);
@@ -325,6 +379,17 @@
       }
     });
   }
+
+  // Interceptar cualquier botón de WhatsApp directo si aún no se ha seleccionado sede
+  document.addEventListener('click', (e) => {
+    const link = e.target && e.target.closest ? e.target.closest('a[href^="https://wa.me/"]') : null;
+    if (!link) return;
+    if (requiresSedeSelection() && !getSelectedSede()) {
+      e.preventDefault();
+      e.stopPropagation();
+      promptSelectSede('page');
+    }
+  }, true);
 
   function restartSpotlightBar() {
     if (!spotlightProgressBarEl) return;
@@ -1038,6 +1103,13 @@
       return;
     }
 
+    const activeSede = getSelectedSede();
+    const sedes = getAvailableSedes();
+    if (sedes.length > 1 && !activeSede) {
+      promptSelectSede('cart');
+      return;
+    }
+
     const modality = getSelectedRadio('modality', 'Domicilio');
     const payment = getSelectedRadio('payment', 'Efectivo');
     const name = custNameEl.value.trim();
@@ -1068,8 +1140,6 @@
 
     const addressLabel = address || (gpsCoords ? 'Ver ubicación GPS adjunta' : '');
     const mapsUrl = gpsCoords ? `https://maps.google.com/?q=${gpsCoords.lat},${gpsCoords.lng}` : '';
-    const activeSede = getSelectedSede();
-    const sedes = getAvailableSedes();
 
     const lines = [
       '*PEDIDO WEB - ARROZ PAISA CRUJIENTE*',

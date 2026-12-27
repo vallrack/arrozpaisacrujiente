@@ -3062,3 +3062,23 @@ body {
     padding-bottom: 5.2rem;
   }
 }
+
+/* Aviso visual cuando el cliente intenta pedir sin elegir sede */
+.sede-meta-required {
+  color: #b45309 !important;
+  font-weight: 700 !important;
+}
+
+@keyframes sedeShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.sede-required-alert {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22) !important;
+  animation: sedeShake 0.4s ease-in-out;
+}
