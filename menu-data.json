@@ -6,7 +6,7 @@
     "currency": "COP",
     "deliveryNote": "El costo del domicilio se confirma según tu sector al recibir el pedido."
   },
-  "updatedAt": "2026-12-27T18:05:32.463Z",
+  "updatedAt": "2026-12-27T18:52:39.617Z",
   "isDemo": false,
   "sedes": [
     {
@@ -23,8 +23,8 @@
       "codigo": "NORTE",
       "nombre": "Sede Bello",
       "direccion": "Cl. 20E 74-14, París, Bello",
-      "telefono": "3054694239",
-      "whatsapp": "573054694239",
+      "telefono": "",
+      "whatsapp": "573009982777",
       "esPrincipal": false
     }
   ],
