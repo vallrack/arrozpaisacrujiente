@@ -6,7 +6,7 @@
     "currency": "COP",
     "deliveryNote": "El costo del domicilio se confirma según tu sector al recibir el pedido."
   },
-  "updatedAt": "2026-12-27T18:04:08.590Z",
+  "updatedAt": "2026-12-27T18:05:32.463Z",
   "isDemo": false,
   "sedes": [
     {
@@ -22,7 +22,7 @@
       "id": "ada78279-fc14-4b94-bbcb-a7f7812a6706",
       "codigo": "NORTE",
       "nombre": "Sede Bello",
-      "direccion": "Cl. 20E 74-14, Potrerito",
+      "direccion": "Cl. 20E 74-14, París, Bello",
       "telefono": "3054694239",
       "whatsapp": "573054694239",
       "esPrincipal": false
